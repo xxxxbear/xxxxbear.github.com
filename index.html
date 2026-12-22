@@ -1,7 +1,7 @@
 
 
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8">
 
@@ -20,14 +20,56 @@
 <!-- End Jekyll SEO tag -->
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#157878">
-    <link rel="stylesheet" href="https://www.tinyint.top/assets/css/style.css?v=933c5ca8d16f2bfa8f49be7b0fb502385a75e6dc">
+    <meta name="theme-color" content="#120608">
+    <link rel="stylesheet" href="https://pages-themes.github.io/cayman-theme/latest/assets/css/style.css">
+    <link rel="stylesheet" href="stylesheets/dongzhi.css">
   </head>
-  <body>
+  <body class="dongzhi-theme horror-theme">
+    <div class="horror-vignette" aria-hidden="true"></div>
+    <div class="horror-scanlines" aria-hidden="true"></div>
+    <canvas id="dongzhi-snow" aria-hidden="true"></canvas>
+    <div class="horror-lights" aria-hidden="true">
+      <span class="horror-bulb"></span>
+      <span class="horror-bulb"></span>
+      <span class="horror-bulb"></span>
+    </div>
     <section class="page-header">
-      <h1 class="project-name">干你老师</h1>
-      <h2 class="project-tagline">^_^</h2>
-      
+      <p class="dongzhi-badge horror-badge">RECORD — 042</p>
+      <h1 class="project-name horror-title" data-text="干你老师">干你老师</h1>
+      <h2 class="project-tagline horror-tagline">不要回头 · 它在看着你</h2>
+      <p class="dongzhi-verse horror-verse">走廊尽头的灯灭了。烛光微弱，熊还在。</p>
+
+      <div class="dongzhi-cast horror-cast">
+        <div class="horror-flank horror-flank-l" aria-hidden="true">
+          <span class="horror-sconce"><span class="horror-flame"></span></span>
+          <span class="horror-cobweb"></span>
+          <span class="horror-floor-stain"></span>
+        </div>
+
+        <figure class="dz-char dz-char-bear" aria-label="熊熊">
+          <div class="dz-actor">
+            <span class="bear-ear bear-ear-l"></span>
+            <span class="bear-ear bear-ear-r"></span>
+            <div class="bear-face">
+              <span class="bear-eye"></span>
+              <span class="bear-eye"></span>
+              <span class="bear-snout">
+                <span class="bear-nose"></span>
+              </span>
+            </div>
+            <div class="bear-scarf"></div>
+            <span class="bear-paw bear-paw-l"></span>
+            <span class="bear-paw bear-paw-r"></span>
+          </div>
+          <figcaption class="horror-bear-caption">xx</figcaption>
+        </figure>
+
+        <div class="horror-flank horror-flank-r" aria-hidden="true">
+          <span class="horror-sconce"><span class="horror-flame"></span></span>
+          <span class="horror-cobweb"></span>
+          <span class="horror-floor-stain"></span>
+        </div>
+      </div>
       
        <!--  <a href="https://github.com/xxxxbear/xxxxbear.github.com/zipball/master" class="btn">Download .zip</a>
        <a href="https://github.com/xxxxbear/xxxxbear.github.com/tarball/master" class="btn">Download .tar.gz</a> -->
@@ -36,31 +78,39 @@
 
     <section class="main-content">
 
-      <h3 id="welcome-to-github-pages">1.摸鱼</h3>
-<p>退休吧 <code class="language-plaintext highlighter-rouge"><a href="https://www.tinyint.top/game/candy">啊啊啊啊 </a></code> </p>
+      <div class="dongzhi-card horror-status" aria-label="游戏状态">
+        <div class="horror-heartbeat" aria-hidden="true"></div>
+        <div class="dongzhi-card-text">
+          <strong>理智值 ████░░ 41%</strong>
+          <small>听觉敏感 · 建议佩戴耳机（吓人）</small>
+        </div>
+      </div>
 
-
-      <h3 id="welcome-to-github-pages">2.nignx配置日志</h3>
-<p>
-log_format ccc '$remote_addr $remote_user [$time_local] “$request” $http_host ' '$status $upstream_status $body_bytes_sent “$http_referer”' '”$http_user_agent” $ssl_protocol $ssl_cipher $upstream_addr' ' TIME:$request_time-$upstream_response_time';<br/>
-access_log  /home/wwwlogs/jwdzg.log ccc;<br/>
-查看请求时间大的方法<br/>
-tail -100f wxdfw.log | grep "TIME:[0-9]\{1,\}.[0-9]\{1,\}"<br/>
-tail -100f wxdfw.log | grep "TIME:[1-9]\{1,\}.[0-9]\{1,\}"<br/>
-tail -100f dfw.log | grep "TIME:[1-9]\{1,\}.[0-9]\{1,\}"<br/>
-tail -100f dfw.log | grep "TIME:[1-9][0-9]\{1,\}.[0-9]\{1,\}"<br/>
-cat dfw.log | grep "TIME:[1-9][0-9]\{1,\}.[0-9]\{1,\}"<br/>
-</p>
+      <h3 id="site-sections" class="horror-section-label">▸ 逃生通道</h3>
+      <ul class="dongzhi-nav">
+        <li>
+          <a href="moyu.html">
+            <span class="dongzhi-nav-title">1. 摸鱼</span>
+            <span class="dongzhi-nav-desc">退休吧 · 小游戏入口</span>
+          </a>
+        </li>
+        <!-- <li>
+          <a href="nginx-log.html">
+            <span class="dongzhi-nav-title">2. nginx 配置日志</span>
+            <span class="dongzhi-nav-desc">log_format 与慢请求 grep 备忘</span>
+          </a>
+        </li> -->
+      </ul>
 
       <h3 id="welcome-to-github-pages">...todo</h3>
 <p></p>
 
       <footer class="site-footer">
         
-        <span class="site-footer-credits" style="text-align: center;display:block;">有疑问发邮件到 : 995280199@qq.com 侵权立删© 熊熊 2020  <a href="https://beian.miit.gov.cn">粤ICP备17119111号-1</a></span>
+        <span class="site-footer-credits" style="text-align: center;display:block;">有疑问发邮件到 : 694464413@qq.com 侵权立删© 熊熊 2020  <a href="https://beian.miit.gov.cn">粤ICP备17119111号-1</a></span>
       </footer>
     </section>
 
-    
+    <script src="javascripts/horror-fx.js" defer></script>
   </body>
 </html>
