@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>熊熊突围 · 僵尸加班夜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-bar">
+    <a href="../../moyu.html">← 摸鱼区</a>
+    <h1>熊熊突围</h1>
+    <span></span>
+  </div>
+
+  <div class="wrap">
+    <canvas id="game" width="640" height="480"></canvas>
+    <div id="overlay" class="overlay active">
+      <h2 id="overlay-title">加载中</h2>
+      <p id="overlay-text"></p>
+      <button type="button" class="btn" id="overlay-btn">开始</button>
+    </div>
+  </div>
+
+  <div class="hud">
+    <span>存活 <strong id="time">0.0</strong> 秒</span>
+    <span>僵尸 <strong id="zombie-count">0</strong> 只</span>
+  </div>
+  <p class="hint">跟着橙色脚印方向跑 · 大爪印是你的鼠标目标 · 别碰僵尸</p>
+
+  <script src="game.js"></script>
+</body>
+</html>
