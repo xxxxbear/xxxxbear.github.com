@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #e8d0d0;
+  background: #0a0406 radial-gradient(ellipse 80% 50% at 50% 0%, #2a0a0e, #050203);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem;
+}
+
+.top-bar {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.top-bar a {
+  color: #c99090;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.top-bar a:hover {
+  color: #ffb0b0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ff8080;
+}
+
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid rgba(120, 30, 30, 0.55);
+  border-radius: 8px;
+  cursor: none;
+  background: #1a1518;
+  touch-action: none;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+
+.hud strong {
+  color: #ff9999;
+}
+
+.hint {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(200, 150, 150, 0.55);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(8, 2, 4, 0.82);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.overlay.active {
+  pointer-events: auto;
+}
+
+.overlay h2 {
+  margin: 0 0 0.75rem;
+  color: #ff6666;
+  font-size: 1.35rem;
+}
+
+.overlay p {
+  margin: 0 0 1rem;
+  max-width: 22rem;
+  line-height: 1.65;
+  color: #d8b8b8;
+}
+
+.overlay .btn {
+  pointer-events: auto;
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: #1a0a0a;
+  background: linear-gradient(180deg, #ff9999, #cc4444);
+}
+
+.overlay .btn:hover {
+  filter: brightness(1.08);
+}
+
+.overlay.hidden {
+  display: none;
+}
