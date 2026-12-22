@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#120608">
+    <title>nginx 配置日志 · 干你老师</title>
+    <link rel="stylesheet" href="https://pages-themes.github.io/cayman-theme/latest/assets/css/style.css">
+    <link rel="stylesheet" href="stylesheets/dongzhi.css">
+  </head>
+  <body class="dongzhi-theme horror-theme">
+    <div class="horror-vignette" aria-hidden="true"></div>
+    <div class="horror-scanlines" aria-hidden="true"></div>
+    <canvas id="dongzhi-snow" aria-hidden="true"></canvas>
+    <div class="horror-lights" aria-hidden="true">
+      <span class="horror-bulb"></span>
+      <span class="horror-bulb"></span>
+      <span class="horror-bulb"></span>
+    </div>
+    <section class="page-header">
+      <p class="dongzhi-badge horror-badge">LOG FILE — 黑匣子</p>
+      <h1 class="project-name horror-title" data-text="2. nginx 配置日志">2. nginx 配置日志</h1>
+      <h2 class="project-tagline horror-tagline">慢请求像脚步声 · 越拖越近</h2>
+    </section>
+
+    <section class="main-content">
+      <a class="dongzhi-back horror-back" href="index.html">← 返回走廊</a>
+
+      <h3 class="horror-section-label">▸ log_format</h3>
+      <pre class="dongzhi-code-block horror-code">log_format ccc '$remote_addr $remote_user [$time_local] "$request" $http_host '
+  '$status $upstream_status $body_bytes_sent "$http_referer"'
+  '"$http_user_agent" $ssl_protocol $ssl_cipher $upstream_addr'
+  ' TIME:$request_time-$upstream_response_time';
+
+access_log  /home/wwwlogs/jwdzg.log ccc;</pre>
+
+      <h3 class="horror-section-label">▸ 揪出慢请求</h3>
+      <pre class="dongzhi-code-block horror-code">tail -100f wxdfw.log | grep "TIME:[0-9]\{1,\}.[0-9]\{1,\}"
+tail -100f wxdfw.log | grep "TIME:[1-9]\{1,\}.[0-9]\{1,\}"
+tail -100f dfw.log | grep "TIME:[1-9]\{1,\}.[0-9]\{1,\}"
+tail -100f dfw.log | grep "TIME:[1-9][0-9]\{1,\}.[0-9]\{1,\}"
+cat dfw.log | grep "TIME:[1-9][0-9]\{1,\}.[0-9]\{1,\}"</pre>
+
+      <footer class="site-footer">
+        <span class="site-footer-credits" style="text-align: center;display:block;">有疑问发邮件到 : 694464413@qq.com 侵权立删© 熊熊 2020  <a href="https://beian.miit.gov.cn">粤ICP备17119111号-1</a></span>
+      </footer>
+    </section>
+
+    <script src="javascripts/horror-fx.js" defer></script>
+  </body>
+</html>
