@@ -9,6 +9,13 @@
   }
 
   function renderFieldTable(fields) {
+    var details = document.createElement("details");
+    details.className = "horror-garmin-fields-wrap";
+    details.open = false;
+    var sum = document.createElement("summary");
+    sum.textContent = "展开全部字段（" + fields.length + " 项）";
+    details.appendChild(sum);
+
     var table = el("table", "horror-garmin-fields");
     var tbody = document.createElement("tbody");
     fields.forEach(function (row) {
@@ -18,7 +25,8 @@
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
-    return table;
+    details.appendChild(table);
+    return details;
   }
 
   function renderActivity(run) {
@@ -34,18 +42,19 @@
     if (!run.list && !run.detail) {
       listFields = S.flattenFields(run, "");
       listFields = listFields.filter(function (r) {
-        return ["id", "name", "date", "timeLocal", "year", "month", "day"].indexOf(r.key) === -1;
+        return ["id", "name", "date", "timeLocal", "year", "month", "day", "list", "detail"].indexOf(r.key) === -1;
       });
     }
 
     if (listFields.length) {
-      block.appendChild(el("h5", "horror-garmin-fields-title", "列表接口字段 (search/activities)"));
+      block.appendChild(el("h5", "horror-garmin-fields-title", "列表接口 (search/activities)"));
       block.appendChild(renderFieldTable(listFields));
     }
     if (detailFields.length) {
-      block.appendChild(el("h5", "horror-garmin-fields-title", "详情接口字段 (activity/{id})"));
+      block.appendChild(el("h5", "horror-garmin-fields-title", "详情接口 (activity/{id})"));
       block.appendChild(renderFieldTable(detailFields));
     }
+    return block;
   }
 
   function renderDay(dayKey, runs) {
@@ -98,7 +107,11 @@
     container.appendChild(meta);
 
     if (!data.runs || !data.runs.length) {
-      container.appendChild(el("p", "horror-garmin-empty", "暂无跑步记录，先去 Actions 同步佳明数据。"));
+      var emptyMsg = "当前没有跑步记录。";
+      if (!data.updatedAt) {
+        emptyMsg += " 请跑一次 Actions「Sync Garmin runs」写入 assets/recent-runs.json。";
+      }
+      container.appendChild(el("p", "horror-garmin-empty", emptyMsg));
       return;
     }
 
@@ -110,17 +123,42 @@
     container.appendChild(tree);
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function showError(container, message) {
+    container.replaceChildren();
+    container.removeAttribute("aria-busy");
+    container.appendChild(el("p", "horror-garmin-empty is-error", message));
+  }
+
+  function boot() {
     var container = document.getElementById("garmin-runs-archive");
-    if (!container || !S) return;
+    if (!container) return;
+    if (!S) {
+      showError(container, "未加载 garmin-runs-shared.js，请强刷页面或重新上传脚本。");
+      return;
+    }
 
     S.loadData()
       .then(function (data) {
-        render(container, data);
+        try {
+          render(container, data);
+        } catch (e) {
+          showError(
+            container,
+            "数据已下载，但渲染失败：" + (e && e.message ? e.message : String(e))
+          );
+        }
       })
-      .catch(function () {
-        container.replaceChildren();
-        container.appendChild(el("p", "horror-garmin-empty", "无法加载 assets/recent-runs.json。"));
+      .catch(function (e) {
+        showError(
+          container,
+          "无法加载 /assets/recent-runs.json：" + (e && e.message ? e.message : String(e))
+        );
       });
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
