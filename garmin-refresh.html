@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#120608">
+    <title>佳明刷新 · GitHub 云端同步</title>
+    <link rel="stylesheet" href="https://pages-themes.github.io/cayman-theme/latest/assets/css/style.css">
+    <link rel="stylesheet" href="stylesheets/dongzhi.css">
+  </head>
+  <body class="dongzhi-theme horror-theme">
+    <div class="horror-vignette" aria-hidden="true"></div>
+    <section class="page-header">
+      <p class="dongzhi-badge horror-badge">OPS — GARMIN</p>
+      <h1 class="project-name horror-title" data-text="跑步数据刷新">跑步数据刷新</h1>
+      <h2 class="project-tagline horror-tagline">佳明在 GitHub 云端拉取 · 不依赖本机</h2>
+    </section>
+
+    <section class="main-content">
+      <a class="dongzhi-back horror-back" href="index.html">← 返回首页</a>
+
+      <div class="dongzhi-card horror-garmin-form">
+        <p class="horror-garmin-note">
+          <strong>为什么不能用纯 JavaScript 直连佳明？</strong> 佳明接口禁止浏览器跨域访问；把佳明密钥写进网页等于公开密码，任何人都能读你的跑步数据。
+          因此采用 <strong>GitHub Actions</strong>：密钥只存在 GitHub 仓库 Secrets 里，由云端定时或手动同步。
+        </p>
+
+        <h3 class="horror-section-label">一次性配置（约 1 分钟）</h3>
+        <ol class="horror-garmin-steps">
+          <li>打开仓库 <strong>Settings → Secrets and variables → Actions</strong>。</li>
+          <li>新建 Secret：<code class="horror-inline-code">GARMIN_PERSONAL_API_KEY</code>（佳明 Personal API 密钥）。</li>
+          <li>把本仓库里的 <code class="horror-inline-code">.github/workflows/garmin-runs-sync.yml</code> 推送到 GitHub（首次需上传）。</li>
+        </ol>
+        <p class="horror-garmin-note">
+          配置完成后，工作流会<strong>每天 0:00、12:00（UTC）</strong>自动同步；也可在 GitHub → Actions → Sync Garmin runs → Run workflow 手动跑。
+        </p>
+
+        <hr class="horror-form-divider">
+
+        <h3 class="horror-section-label">在网站上点一下同步</h3>
+        <p class="horror-garmin-note">只需输入 <strong>GitHub PAT</strong>（不是佳明密钥），用于触发上面的工作流。PAT 不会保存到页面。</p>
+
+        <label class="horror-form-label" for="garmin-github-token">GitHub PAT</label>
+        <input class="horror-form-input" id="garmin-github-token" type="password" autocomplete="off" placeholder="Fine-grained: Actions 读写 + Contents 读；或 Classic: repo">
+
+        <div class="horror-form-actions">
+          <button type="button" class="btn horror-btn" id="garmin-github-sync-btn">立即云端同步</button>
+        </div>
+
+        <p class="horror-garmin-status" id="garmin-refresh-status" role="status"></p>
+      </div>
+    </section>
+
+    <script src="javascripts/garmin-refresh.js" defer></script>
+  </body>
+</html>
