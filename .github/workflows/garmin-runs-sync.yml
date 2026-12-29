@@ -26,7 +26,9 @@ jobs:
       - name: Fetch recent runs from Garmin
         env:
           GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
-          GARMIN_RUN_LIMIT: "5"
+          GARMIN_RUN_DAYS: "365"
+          GARMIN_RUN_MAX: "200"
+          GARMIN_FETCH_DETAIL: "1"
           # com = connect.garmin.com  |  cn = connect.garmin.cn (大陆 Key 必须用 cn)
           GARMIN_REGION: "cn"
         run: python3 scripts/sync_garmin_runs.py
