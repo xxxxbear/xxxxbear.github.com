@@ -19,7 +19,11 @@ PAGE_SIZE = 20
 RUN_DAYS = int(os.environ.get("GARMIN_RUN_DAYS", "1825"))
 MAX_PER_TYPE = int(os.environ.get("GARMIN_MAX_PER_TYPE", "500"))
 FETCH_DETAIL = os.environ.get("GARMIN_FETCH_DETAIL", "1").strip() not in ("0", "false", "False")
+DETAIL_LIMIT = int(os.environ.get("GARMIN_DETAIL_LIMIT", "0"))
 DETAIL_SLEEP = float(os.environ.get("GARMIN_DETAIL_SLEEP", "0.12"))
+INCREMENTAL = os.environ.get("GARMIN_INCREMENTAL", "1").strip() not in ("0", "false", "False")
+FORCE_FULL = os.environ.get("GARMIN_FORCE_FULL", "0").strip() in ("1", "true", "True")
+OVERLAP_DAYS = int(os.environ.get("GARMIN_OVERLAP_DAYS", "7"))
 
 SPORT_API_TYPES: dict[str, list[str]] = {
     "running": ["running", "trail_running", "treadmill_running", "track_running"],
@@ -229,20 +233,79 @@ def build_activity_record(a: dict, detail: dict | None, sport_key: str) -> dict:
     }
 
 
-def enrich_with_details(client: Client, items: list[dict], sport_key: str) -> list[dict]:
+def load_existing_payload() -> dict | None:
+    if not os.path.isfile(ACTIVITIES_PATH):
+        return None
+    try:
+        with open(ACTIVITIES_PATH, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else None
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"Could not read existing JSON: {e}", file=sys.stderr)
+        return None
+
+
+def latest_activity_date(activities: list[dict]) -> date | None:
+    best: date | None = None
+    for a in activities:
+        d = a.get("date")
+        if isinstance(d, str) and len(d) >= 10:
+            try:
+                dt = date.fromisoformat(d[:10])
+                if best is None or dt > best:
+                    best = dt
+            except ValueError:
+                continue
+    return best
+
+
+def activities_by_id(activities: list[dict]) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for a in activities:
+        aid = a.get("id")
+        if aid is not None:
+            out[str(aid)] = a
+    return out
+
+
+def enrich_with_details(
+    client: Client,
+    items: list[dict],
+    sport_key: str,
+    existing_by_id: dict[str, dict] | None = None,
+) -> list[dict]:
+    existing_by_id = existing_by_id or {}
     out = []
     for i, a in enumerate(items):
         act_id = pick(a, ["activityId", "activityID", "id"])
-        detail = None
-        if FETCH_DETAIL and act_id is not None:
+        sid = str(act_id) if act_id is not None else ""
+        old = existing_by_id.get(sid) if sid else None
+        detail = old.get("detail") if old else None
+
+        within_limit = DETAIL_LIMIT <= 0 or i < DETAIL_LIMIT
+        need_detail = FETCH_DETAIL and within_limit and detail is None and act_id is not None
+        if need_detail:
             try:
                 detail = client.activity_detail(int(act_id))
             except (ValueError, TypeError):
                 detail = None
             if DETAIL_SLEEP > 0 and i + 1 < len(items):
                 time.sleep(DETAIL_SLEEP)
+
         out.append(build_activity_record(a, detail, sport_key))
     return out
+
+
+def prune_and_cap(activities: list[dict], window_start: date) -> list[dict]:
+    kept = []
+    start_s = window_start.isoformat()
+    for a in activities:
+        d = a.get("date") or ""
+        if d and d < start_s:
+            continue
+        kept.append(a)
+    kept.sort(key=lambda r: (r.get("date") or "", r.get("timeLocal") or ""), reverse=True)
+    return kept[:MAX_PER_TYPE]
 
 
 def main() -> int:
@@ -258,9 +321,13 @@ def main() -> int:
     client = Client(base, token)
 
     end_date = date.today()
-    start_date = end_date - timedelta(days=max(1, RUN_DAYS))
+    window_start = end_date - timedelta(days=max(1, RUN_DAYS))
+    existing_payload = load_existing_payload()
+    use_incremental = INCREMENTAL and not FORCE_FULL and existing_payload is not None
+    sync_mode = "incremental" if use_incremental else "full"
+
     print(
-        f"Range {start_date} .. {end_date} ({RUN_DAYS}d), "
+        f"Mode={sync_mode}, window {window_start} .. {end_date} ({RUN_DAYS}d), "
         f"max {MAX_PER_TYPE}/sport, detail={FETCH_DETAIL}",
         file=sys.stderr,
     )
@@ -270,12 +337,29 @@ def main() -> int:
     try:
         for sport_key, api_types in SPORT_API_TYPES.items():
             print(f"Sport group: {sport_key} ({SPORT_LABELS[sport_key]})", file=sys.stderr)
-            merged: dict[str, dict] = {}
+            prev_acts: list[dict] = []
+            if use_incremental and existing_payload:
+                block = (existing_payload.get("sports") or {}).get(sport_key) or {}
+                prev_acts = block.get("activities") or []
+
+            by_id = activities_by_id(prev_acts)
+            fetch_start = window_start
+            if use_incremental and prev_acts:
+                latest = latest_activity_date(prev_acts)
+                if latest:
+                    fetch_start = max(window_start, latest - timedelta(days=max(1, OVERLAP_DAYS)))
+                    print(f"  incremental fetch from {fetch_start}", file=sys.stderr)
+            else:
+                print(f"  full fetch from {fetch_start}", file=sys.stderr)
+
+            merged_raw: dict[str, dict] = {}
             per_type_budget = max(50, MAX_PER_TYPE // max(1, len(api_types)))
+            if use_incremental:
+                per_type_budget = min(200, per_type_budget + 50)
             for api_type in api_types:
                 try:
                     batch = collect_for_api_type(
-                        client, start_date, end_date, api_type, per_type_budget
+                        client, fetch_start, end_date, api_type, per_type_budget
                     )
                 except urllib.error.HTTPError as e:
                     body = e.read()[:200].decode("utf-8", errors="replace")
@@ -283,17 +367,18 @@ def main() -> int:
                     continue
                 for a in batch:
                     aid = str(pick(a, ["activityId", "activityID", "id"]) or id(a))
-                    merged[aid] = a
-                if len(merged) >= MAX_PER_TYPE:
-                    break
+                    merged_raw[aid] = a
 
-            raw_list = list(merged.values())[:MAX_PER_TYPE]
-            print(f"  unique activities: {len(raw_list)}", file=sys.stderr)
-            activities = enrich_with_details(client, raw_list, sport_key)
-            activities.sort(
-                key=lambda r: (r.get("date") or "", r.get("timeLocal") or ""),
-                reverse=True,
+            print(f"  fetched {len(merged_raw)} raw from API", file=sys.stderr)
+            enriched = enrich_with_details(
+                client, list(merged_raw.values()), sport_key, by_id
             )
+            for rec in enriched:
+                if rec.get("id") is not None:
+                    by_id[str(rec["id"])] = rec
+
+            activities = prune_and_cap(list(by_id.values()), window_start)
+            print(f"  stored after merge: {len(activities)}", file=sys.stderr)
             sports_out[sport_key] = {
                 "label": SPORT_LABELS[sport_key],
                 "apiTypes": api_types,
@@ -308,7 +393,8 @@ def main() -> int:
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "garmin-connect-personal-api",
         "apiBase": base,
-        "rangeStart": start_date.isoformat(),
+        "syncMode": sync_mode,
+        "rangeStart": window_start.isoformat(),
         "rangeEnd": end_date.isoformat(),
         "rangeDays": RUN_DAYS,
         "sports": sports_out,
