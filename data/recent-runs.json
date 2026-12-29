@@ -1,7 +1,58 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-29T10:08:13Z",
   "source": "garmin-connect-personal-api",
+  "apiBase": "https://personal.connectapi.garmin.cn",
   "activityFilter": "running",
-  "runs": [],
-  "hint": "在本地设置 GARMIN_PERSONAL_API_KEY 后运行 scripts/fetch-garmin-runs.ps1，再上传此文件到 GitHub。"
+  "runs": [
+    {
+      "id": 676166320,
+      "name": "厦门市 - 长距离跑",
+      "date": "2026-12-27",
+      "timeLocal": "17:00:18",
+      "distanceKm": 13.86,
+      "durationMin": 86.5,
+      "pace": "6:14",
+      "avgHr": 165
+    },
+    {
+      "id": 675822743,
+      "name": "厦门市 - 基础训练",
+      "date": "2026-12-26",
+      "timeLocal": "17:36:05",
+      "distanceKm": 7.17,
+      "durationMin": 43.9,
+      "pace": "6:07",
+      "avgHr": 167
+    },
+    {
+      "id": 675387204,
+      "name": "厦门市 跑步",
+      "date": "2026-12-25",
+      "timeLocal": "08:06:34",
+      "distanceKm": 5.04,
+      "durationMin": 29.4,
+      "pace": "5:50",
+      "avgHr": 166
+    },
+    {
+      "id": 675116163,
+      "name": "厦门市 跑步",
+      "date": "2026-12-24",
+      "timeLocal": "08:17:55",
+      "distanceKm": 5.5,
+      "durationMin": 31.6,
+      "pace": "5:45",
+      "avgHr": 170
+    },
+    {
+      "id": 674059724,
+      "name": "厦门市 跑步",
+      "date": "2026-12-20",
+      "timeLocal": "16:39:59",
+      "distanceKm": 21.34,
+      "durationMin": 119.0,
+      "pace": "5:35",
+      "avgHr": 174
+    }
+  ]
 }
