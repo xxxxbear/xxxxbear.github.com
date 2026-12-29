@@ -1,6 +1,12 @@
-/* Shared helpers for Garmin run display (index + running page). */
+/* Shared Garmin activity display (index + archive pages). */
 window.GarminRunsShared = {
-  DATA_URL: "/assets/recent-runs.json",
+  DATA_URLS: ["/assets/garmin-activities.json", "/assets/recent-runs.json"],
+
+  SPORT_LABELS: {
+    running: "跑步",
+    swimming: "游泳",
+    boxing: "拳击",
+  },
 
   formatRunLine: function (run) {
     var parts = [];
@@ -83,21 +89,46 @@ window.GarminRunsShared = {
   },
 
   loadData: function () {
-    var url = window.GarminRunsShared.DATA_URL;
-    return fetch(url, { cache: "no-store", credentials: "same-origin" }).then(function (res) {
-      if (!res.ok) {
-        return Promise.reject(new Error("HTTP " + res.status + " " + url));
+    var urls = window.GarminRunsShared.DATA_URLS;
+    function tryNext(i) {
+      if (i >= urls.length) {
+        return Promise.reject(new Error("garmin-activities.json / recent-runs.json not found"));
       }
-      return res.text();
-    }).then(function (text) {
-      if (text.charCodeAt(0) === 0xfeff) {
-        text = text.slice(1);
-      }
-      try {
-        return JSON.parse(text);
-      } catch (e) {
-        return Promise.reject(new Error("JSON 解析失败: " + e.message));
-      }
-    });
+      return fetch(urls[i], { cache: "no-store", credentials: "same-origin" })
+        .then(function (res) {
+          if (!res.ok) return tryNext(i + 1);
+          return res.text();
+        })
+        .then(function (text) {
+          if (typeof text !== "string") return text;
+          if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+          try {
+            return JSON.parse(text);
+          } catch (e) {
+            return Promise.reject(new Error("JSON 解析失败: " + e.message));
+          }
+        });
+    }
+    return tryNext(0);
+  },
+
+  getActivities: function (data, sportKey) {
+    if (data && data.sports && data.sports[sportKey]) {
+      return data.sports[sportKey].activities || [];
+    }
+    if (sportKey === "running" && data && data.runs) {
+      return data.runs;
+    }
+    return [];
+  },
+
+  metaLine: function (data) {
+    var bits = [];
+    if (data.updatedAt) bits.push("同步 " + data.updatedAt.replace("T", " ").replace("Z", " UTC"));
+    if (data.rangeStart && data.rangeEnd) {
+      bits.push("区间 " + data.rangeStart + " ~ " + data.rangeEnd);
+    }
+    if (data.rangeDays) bits.push("近 " + data.rangeDays + " 天");
+    return bits.join(" · ");
   },
 };
