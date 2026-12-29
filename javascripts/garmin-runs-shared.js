@@ -1,6 +1,6 @@
 /* Shared helpers for Garmin run display (index + running page). */
 window.GarminRunsShared = {
-  DATA_URL: "assets/recent-runs.json",
+  DATA_URL: "/assets/recent-runs.json",
 
   formatRunLine: function (run) {
     var parts = [];
@@ -16,12 +16,23 @@ window.GarminRunsShared = {
 
   formatValue: function (v) {
     if (v === null || v === undefined) return "—";
-    if (typeof v === "object") return JSON.stringify(v);
+    if (typeof v === "object") {
+      try {
+        return JSON.stringify(v);
+      } catch (e) {
+        return "[无法序列化的对象]";
+      }
+    }
     return String(v);
   },
 
-  flattenFields: function (obj, prefix) {
+  flattenFields: function (obj, prefix, depth) {
     var rows = [];
+    if (depth === undefined) depth = 0;
+    if (depth > 14) {
+      rows.push({ key: prefix || "…", value: "[嵌套过深，已截断]" });
+      return rows;
+    }
     if (!obj || typeof obj !== "object") return rows;
     Object.keys(obj)
       .sort()
@@ -29,7 +40,7 @@ window.GarminRunsShared = {
         var v = obj[k];
         var key = prefix ? prefix + "." + k : k;
         if (v !== null && typeof v === "object" && !Array.isArray(v)) {
-          rows = rows.concat(window.GarminRunsShared.flattenFields(v, key));
+          rows = rows.concat(window.GarminRunsShared.flattenFields(v, key, depth + 1));
         } else {
           rows.push({
             key: key,
@@ -56,18 +67,37 @@ window.GarminRunsShared = {
 
   sortedYearKeys: function (tree) {
     return Object.keys(tree).sort(function (a, b) {
-      return parseInt(b, 10) - parseInt(a, 10);
+      var na = parseInt(a, 10);
+      var nb = parseInt(b, 10);
+      if (isNaN(na) && isNaN(nb)) return String(b).localeCompare(String(a));
+      if (isNaN(na)) return 1;
+      if (isNaN(nb)) return -1;
+      return nb - na;
     });
   },
 
   monthLabel: function (m) {
-    return parseInt(m, 10) + " 月";
+    var n = parseInt(m, 10);
+    if (isNaN(n)) return m + " 月";
+    return n + " 月";
   },
 
   loadData: function () {
-    return fetch(window.GarminRunsShared.DATA_URL, { cache: "no-store" }).then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
+    var url = window.GarminRunsShared.DATA_URL;
+    return fetch(url, { cache: "no-store", credentials: "same-origin" }).then(function (res) {
+      if (!res.ok) {
+        return Promise.reject(new Error("HTTP " + res.status + " " + url));
+      }
+      return res.text();
+    }).then(function (text) {
+      if (text.charCodeAt(0) === 0xfeff) {
+        text = text.slice(1);
+      }
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        return Promise.reject(new Error("JSON 解析失败: " + e.message));
+      }
     });
   },
 };
