@@ -1,6 +1,6 @@
 /* Shared helpers for Garmin run display (index + running page). */
 window.GarminRunsShared = {
-  DATA_URLS: ["assets/recent-runs.json", "data/recent-runs.json"],
+  DATA_URL: "assets/recent-runs.json",
 
   formatRunLine: function (run) {
     var parts = [];
@@ -65,16 +65,9 @@ window.GarminRunsShared = {
   },
 
   loadData: function () {
-    var urls = window.GarminRunsShared.DATA_URLS;
-    function tryNext(i) {
-      if (i >= urls.length) {
-        return Promise.reject(new Error("recent-runs.json not found"));
-      }
-      return fetch(urls[i], { cache: "no-store" }).then(function (res) {
-        if (!res.ok) return tryNext(i + 1);
-        return res.json();
-      });
-    }
-    return tryNext(0);
+    return fetch(window.GarminRunsShared.DATA_URL, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    });
   },
 };
