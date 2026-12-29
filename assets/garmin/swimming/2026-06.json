@@ -1,0 +1,207 @@
+{
+  "sport": "swimming",
+  "period": "2026-06",
+  "activities": [
+    {
+      "id": 608477276,
+      "sport": "swimming",
+      "name": "泳池游泳",
+      "date": "2026-06-21",
+      "timeLocal": "10:45:55",
+      "year": 2026,
+      "month": 6,
+      "day": 21,
+      "distanceKm": 1.25,
+      "durationMin": 49.3,
+      "pace": "39:28",
+      "avgHr": 130,
+      "list": {
+        "activityId": 608477276,
+        "activityName": "泳池游泳",
+        "startTimeLocal": "2026-06-21 10:45:55",
+        "startTimeGMT": "2026-06-21 02:45:55",
+        "activityType": {
+          "typeId": 27,
+          "typeKey": "lap_swimming",
+          "parentTypeId": 26
+        },
+        "eventType": {
+          "typeId": 9,
+          "typeKey": "uncategorized"
+        },
+        "isFavorite": false,
+        "isPR": false,
+        "isAutoCalcCalories": false,
+        "isParent": false,
+        "distance": 1250.0,
+        "duration": 2960.537109375,
+        "elapsedDuration": 2965.43994140625,
+        "movingDuration": 1497.18798828125,
+        "averageSpeed": 0.8349999785423279,
+        "maxSpeed": 3.619999885559082,
+        "hasImages": false,
+        "ownerId": 11656728,
+        "ownerDisplayName": "342b85e0-0524-4a7a-baf9-393756c54c56",
+        "ownerFullName": "熊熊",
+        "ownerProfileImageUrlSmall": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prof.png",
+        "calories": 369.0,
+        "bmrCalories": 67.0,
+        "averageHR": 130.0,
+        "maxHR": 177.0,
+        "averageSwimCadenceInStrokesPerMinute": 23.0,
+        "averageSwolf": 83.0,
+        "activeLengths": 25,
+        "privacy": {
+          "typeId": 2,
+          "typeKey": "private"
+        },
+        "poolLength": 5000.0,
+        "unitOfPoolLength": {
+          "unitKey": "meter"
+        },
+        "hasVideo": false,
+        "beginTimestamp": 1782009955000,
+        "sportTypeId": 5,
+        "aerobicTrainingEffect": 2.5,
+        "anaerobicTrainingEffect": 0.6000000238418579,
+        "strokes": 572.0,
+        "avgStrokeDistance": 0.0,
+        "avgStrokes": 22.899999618530273,
+        "isElevationCorrected": false,
+        "isDecoDive": false,
+        "summarizedDiveInfo": {
+          "summarizedDiveGases": []
+        },
+        "manufacturer": "GARMIN",
+        "lapCount": 44,
+        "trainingEffectLabel": "AEROBIC_BASE",
+        "activityTrainingLoad": 48.53163146972656,
+        "minActivityLapDuration": 13.125,
+        "aerobicTrainingEffectMessage": "MAINTAINING_AEROBIC_BASE_7",
+        "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+        "splitSummaries": [],
+        "isManualActivity": false,
+        "moderateIntensityMinutes": 24,
+        "vigorousIntensityMinutes": 19,
+        "fastestSplit_100": 45.999000549316406,
+        "hrTimeInZone_1": 668.091,
+        "hrTimeInZone_2": 1488.988,
+        "hrTimeInZone_3": 631.743,
+        "hrTimeInZone_4": 46.216,
+        "hrTimeInZone_5": 0.0,
+        "endTimeGMT": "2026-06-21 03:35:20",
+        "qualifyingDive": false,
+        "activityUUID": "4c256911-28fa-4546-8c2f-63e39c13f555",
+        "elevationCorrected": false,
+        "autoCalcCalories": false,
+        "favorite": false,
+        "decoDive": false,
+        "pr": false,
+        "parent": false,
+        "manualActivity": false
+      },
+      "detail": {
+        "activityId": 608477276,
+        "activityUUID": {
+          "uuid": "4c256911-28fa-4546-8c2f-63e39c13f555"
+        },
+        "activityName": "泳池游泳",
+        "userProfileId": 11656728,
+        "isMultiSportParent": false,
+        "activityTypeDTO": {
+          "typeId": 27,
+          "typeKey": "lap_swimming",
+          "parentTypeId": 26
+        },
+        "eventTypeDTO": {
+          "typeId": 9,
+          "typeKey": "uncategorized"
+        },
+        "accessControlRuleDTO": {
+          "typeId": 2,
+          "typeKey": "private"
+        },
+        "timeZoneUnitDTO": {
+          "timeZone": "Asia/Hong_Kong"
+        },
+        "metadataDTO": {
+          "isOriginal": true,
+          "fileFormat": {
+            "formatId": 7,
+            "formatKey": "fit"
+          },
+          "lastUpdateDate": "2026-06-21T03:48:08.0",
+          "uploadedDate": "2026-06-21T03:48:08.0",
+          "videoUrl": null,
+          "userInfoDto": {
+            "userProfilePk": 11656728,
+            "displayname": "342b85e0-0524-4a7a-baf9-393756c54c56",
+            "fullname": "熊熊",
+            "profileImageUrlLarge": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prof.png",
+            "profileImageUrlMedium": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prfr.png",
+            "profileImageUrlSmall": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prth.png"
+          },
+          "childIds": [],
+          "childActivityTypes": [],
+          "sensors": null,
+          "activityImages": [],
+          "manufacturer": "GARMIN",
+          "lapCount": 44,
+          "eBikeMaxAssistModes": null,
+          "eBikeBatteryUsage": null,
+          "eBikeBatteryRemaining": null,
+          "eBikeAssistModeInfoDTOList": null,
+          "hasRunPowerWindData": null,
+          "calendarEventInfo": null,
+          "hasMultiDayActivities": false,
+          "autoCalcCalories": false,
+          "favorite": false,
+          "elevationCorrected": false,
+          "trimmed": false,
+          "manualActivity": false,
+          "runPowerWindDataEnabled": null,
+          "personalRecord": false,
+          "gcj02": false
+        },
+        "summaryDTO": {
+          "startTimeLocal": "2026-06-21T10:45:55.0",
+          "startTimeGMT": "2026-06-21T02:45:55.0",
+          "distance": 1250.0,
+          "duration": 2960.537,
+          "movingDuration": 1497.188,
+          "elapsedDuration": 2965.44,
+          "averageSpeed": 0.8349999785423279,
+          "maxSpeed": 3.619999885559082,
+          "calories": 369.0,
+          "bmrCalories": 67.0,
+          "averageHR": 130.0,
+          "maxHR": 177.0,
+          "minHR": 87.0,
+          "averageSwimCadence": 23.0,
+          "trainingEffect": 2.5,
+          "anaerobicTrainingEffect": 0.6000000238418579,
+          "aerobicTrainingEffectMessage": "MAINTAINING_AEROBIC_BASE_7",
+          "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+          "poolLength": 50.0,
+          "numberOfActiveLengths": 25,
+          "unitOfPoolLength": {
+            "unitKey": "meter"
+          },
+          "totalNumberOfStrokes": 572,
+          "averageStrokes": 22.899999618530273,
+          "averageSWOLF": 83.0,
+          "averageStrokeDistance": 0.0,
+          "trainingEffectLabel": "AEROBIC_BASE",
+          "activityTrainingLoad": 48.53163146972656,
+          "minActivityLapDuration": 13.125,
+          "directWorkoutFeel": 50,
+          "directWorkoutRpe": 10,
+          "moderateIntensityMinutes": 24,
+          "vigorousIntensityMinutes": 19
+        }
+      }
+    }
+  ]
+}

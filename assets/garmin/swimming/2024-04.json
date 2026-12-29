@@ -1,0 +1,342 @@
+{
+  "sport": "swimming",
+  "period": "2024-04",
+  "activities": [
+    {
+      "id": 357120035,
+      "sport": "swimming",
+      "name": "Swimming",
+      "date": "2024-04-02",
+      "timeLocal": "08:01:55",
+      "year": 2024,
+      "month": 4,
+      "day": 2,
+      "distanceKm": 1.0,
+      "durationMin": 28.8,
+      "pace": "28:48",
+      "avgHr": 123,
+      "list": {
+        "activityId": 357120035,
+        "activityName": "Swimming",
+        "startTimeLocal": "2024-04-02 08:01:55",
+        "startTimeGMT": "2024-04-02 00:01:55",
+        "activityType": {
+          "typeId": 26,
+          "typeKey": "swimming",
+          "parentTypeId": 17
+        },
+        "eventType": {
+          "typeId": 9,
+          "typeKey": "uncategorized"
+        },
+        "isFavorite": false,
+        "isPR": false,
+        "isAutoCalcCalories": false,
+        "isParent": false,
+        "distance": 1000.0,
+        "duration": 1727.583984375,
+        "elapsedDuration": 1729.1429443359375,
+        "movingDuration": 1727.583984375,
+        "elevationGain": 0.0,
+        "elevationLoss": 0.0,
+        "averageSpeed": 0.5789999961853027,
+        "maxSpeed": 0.0,
+        "hasImages": false,
+        "ownerId": 11656728,
+        "ownerDisplayName": "342b85e0-0524-4a7a-baf9-393756c54c56",
+        "ownerFullName": "熊熊",
+        "ownerProfileImageUrlSmall": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prof.png",
+        "calories": 309.0,
+        "averageHR": 123.0,
+        "maxHR": 136.0,
+        "averageSwimCadenceInStrokesPerMinute": 0.0,
+        "maxSwimCadenceInStrokesPerMinute": 0.0,
+        "privacy": {
+          "typeId": 1,
+          "typeKey": "public"
+        },
+        "hasVideo": false,
+        "beginTimestamp": 1712016115000,
+        "sportTypeId": 5,
+        "avgPower": 0.0,
+        "maxPower": 0.0,
+        "isElevationCorrected": false,
+        "isDecoDive": false,
+        "summarizedDiveInfo": {
+          "summarizedDiveGases": []
+        },
+        "manufacturer": "DEVELOPMENT",
+        "lapCount": 1,
+        "minActivityLapDuration": 1727.583984375,
+        "splitSummaries": [],
+        "isManualActivity": false,
+        "endTimeGMT": "2024-04-02 00:30:44",
+        "qualifyingDive": false,
+        "activityUUID": "800f0bf0-f783-42f3-b7c0-377c1a1f9195",
+        "parent": false,
+        "decoDive": false,
+        "pr": false,
+        "favorite": false,
+        "elevationCorrected": false,
+        "autoCalcCalories": false,
+        "manualActivity": false
+      },
+      "detail": {
+        "activityId": 357120035,
+        "activityUUID": {
+          "uuid": "800f0bf0-f783-42f3-b7c0-377c1a1f9195"
+        },
+        "activityName": "Swimming",
+        "userProfileId": 11656728,
+        "isMultiSportParent": false,
+        "activityTypeDTO": {
+          "typeId": 26,
+          "typeKey": "swimming",
+          "parentTypeId": 17
+        },
+        "eventTypeDTO": {
+          "typeId": 9,
+          "typeKey": "uncategorized"
+        },
+        "accessControlRuleDTO": {
+          "typeId": 1,
+          "typeKey": "public"
+        },
+        "timeZoneUnitDTO": {
+          "timeZone": "Asia/Hong_Kong"
+        },
+        "metadataDTO": {
+          "isOriginal": true,
+          "fileFormat": {
+            "formatId": 7,
+            "formatKey": "fit"
+          },
+          "lastUpdateDate": "2024-05-11T03:26:01.0",
+          "uploadedDate": "2024-05-10T14:12:31.0",
+          "videoUrl": null,
+          "userInfoDto": {
+            "userProfilePk": 11656728,
+            "displayname": "342b85e0-0524-4a7a-baf9-393756c54c56",
+            "fullname": "熊熊",
+            "profileImageUrlLarge": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prof.png",
+            "profileImageUrlMedium": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prfr.png",
+            "profileImageUrlSmall": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prth.png"
+          },
+          "childIds": [],
+          "childActivityTypes": [],
+          "sensors": null,
+          "activityImages": [],
+          "manufacturer": "DEVELOPMENT",
+          "lapCount": 1,
+          "eBikeMaxAssistModes": null,
+          "eBikeBatteryUsage": null,
+          "eBikeBatteryRemaining": null,
+          "eBikeAssistModeInfoDTOList": null,
+          "hasRunPowerWindData": null,
+          "calendarEventInfo": null,
+          "hasMultiDayActivities": false,
+          "autoCalcCalories": false,
+          "favorite": false,
+          "elevationCorrected": false,
+          "trimmed": false,
+          "manualActivity": false,
+          "runPowerWindDataEnabled": null,
+          "personalRecord": false,
+          "gcj02": false
+        },
+        "summaryDTO": {
+          "startTimeLocal": "2024-04-02T08:01:55.0",
+          "startTimeGMT": "2024-04-02T00:01:55.0",
+          "distance": 1000.0,
+          "duration": 1727.584,
+          "movingDuration": 1727.584,
+          "elapsedDuration": 1729.143,
+          "elevationGain": 0.0,
+          "elevationLoss": 0.0,
+          "averageSpeed": 0.5789999961853027,
+          "averageMovingSpeed": 0.5788430600447925,
+          "maxSpeed": 0.0,
+          "calories": 309.0,
+          "averageHR": 123.0,
+          "maxHR": 136.0,
+          "minHR": 109.0,
+          "averageSwimCadence": 0.0,
+          "maxSwimCadence": 0.0,
+          "averagePower": 0.0,
+          "maxPower": 0.0,
+          "minActivityLapDuration": 1727.584
+        }
+      }
+    },
+    {
+      "id": 357120053,
+      "sport": "swimming",
+      "name": "Swimming",
+      "date": "2024-04-01",
+      "timeLocal": "07:56:49",
+      "year": 2024,
+      "month": 4,
+      "day": 1,
+      "distanceKm": 1.0,
+      "durationMin": 27.8,
+      "pace": "27:50",
+      "avgHr": 126,
+      "list": {
+        "activityId": 357120053,
+        "activityName": "Swimming",
+        "startTimeLocal": "2024-04-01 07:56:49",
+        "startTimeGMT": "2024-03-31 23:56:49",
+        "activityType": {
+          "typeId": 26,
+          "typeKey": "swimming",
+          "parentTypeId": 17
+        },
+        "eventType": {
+          "typeId": 9,
+          "typeKey": "uncategorized"
+        },
+        "isFavorite": false,
+        "isPR": false,
+        "isAutoCalcCalories": false,
+        "isParent": false,
+        "distance": 1000.0,
+        "duration": 1670.0849609375,
+        "elapsedDuration": 1671.5179443359375,
+        "movingDuration": 1670.0849609375,
+        "elevationGain": 0.0,
+        "elevationLoss": 0.0,
+        "averageSpeed": 0.5989999771118164,
+        "maxSpeed": 0.0,
+        "hasImages": false,
+        "ownerId": 11656728,
+        "ownerDisplayName": "342b85e0-0524-4a7a-baf9-393756c54c56",
+        "ownerFullName": "熊熊",
+        "ownerProfileImageUrlSmall": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prth.png",
+        "ownerProfileImageUrlMedium": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prfr.png",
+        "ownerProfileImageUrlLarge": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prof.png",
+        "calories": 320.0,
+        "averageHR": 126.0,
+        "maxHR": 141.0,
+        "averageSwimCadenceInStrokesPerMinute": 0.0,
+        "maxSwimCadenceInStrokesPerMinute": 0.0,
+        "privacy": {
+          "typeId": 1,
+          "typeKey": "public"
+        },
+        "hasVideo": false,
+        "beginTimestamp": 1711929409000,
+        "sportTypeId": 5,
+        "avgPower": 0.0,
+        "maxPower": 0.0,
+        "isElevationCorrected": false,
+        "isDecoDive": false,
+        "summarizedDiveInfo": {
+          "summarizedDiveGases": []
+        },
+        "manufacturer": "DEVELOPMENT",
+        "lapCount": 1,
+        "minActivityLapDuration": 1670.0849609375,
+        "splitSummaries": [],
+        "isManualActivity": false,
+        "endTimeGMT": "2024-04-01 00:24:40",
+        "qualifyingDive": false,
+        "activityUUID": "14fdcff0-d2cf-4583-9841-292f97cd0c8c",
+        "parent": false,
+        "decoDive": false,
+        "pr": false,
+        "favorite": false,
+        "elevationCorrected": false,
+        "autoCalcCalories": false,
+        "manualActivity": false
+      },
+      "detail": {
+        "activityId": 357120053,
+        "activityUUID": {
+          "uuid": "14fdcff0-d2cf-4583-9841-292f97cd0c8c"
+        },
+        "activityName": "Swimming",
+        "userProfileId": 11656728,
+        "isMultiSportParent": false,
+        "activityTypeDTO": {
+          "typeId": 26,
+          "typeKey": "swimming",
+          "parentTypeId": 17
+        },
+        "eventTypeDTO": {
+          "typeId": 9,
+          "typeKey": "uncategorized"
+        },
+        "accessControlRuleDTO": {
+          "typeId": 1,
+          "typeKey": "public"
+        },
+        "timeZoneUnitDTO": {
+          "timeZone": "Asia/Hong_Kong"
+        },
+        "metadataDTO": {
+          "isOriginal": true,
+          "fileFormat": {
+            "formatId": 7,
+            "formatKey": "fit"
+          },
+          "lastUpdateDate": "2024-05-11T03:26:01.0",
+          "uploadedDate": "2024-05-10T14:12:34.0",
+          "videoUrl": null,
+          "userInfoDto": {
+            "userProfilePk": 11656728,
+            "displayname": "342b85e0-0524-4a7a-baf9-393756c54c56",
+            "fullname": "熊熊",
+            "profileImageUrlLarge": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prof.png",
+            "profileImageUrlMedium": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prfr.png",
+            "profileImageUrlSmall": "https://s3.cn-north-1.amazonaws.com.cn/garmin-connect-prod/profile_images/42b6c6cf-948e-4167-9e16-d5f5dcac27c6-prth.png"
+          },
+          "childIds": [],
+          "childActivityTypes": [],
+          "sensors": null,
+          "activityImages": [],
+          "manufacturer": "DEVELOPMENT",
+          "lapCount": 1,
+          "eBikeMaxAssistModes": null,
+          "eBikeBatteryUsage": null,
+          "eBikeBatteryRemaining": null,
+          "eBikeAssistModeInfoDTOList": null,
+          "hasRunPowerWindData": null,
+          "calendarEventInfo": null,
+          "hasMultiDayActivities": false,
+          "autoCalcCalories": false,
+          "favorite": false,
+          "manualActivity": false,
+          "trimmed": false,
+          "runPowerWindDataEnabled": null,
+          "elevationCorrected": false,
+          "personalRecord": false,
+          "gcj02": false
+        },
+        "summaryDTO": {
+          "startTimeLocal": "2024-04-01T07:56:49.0",
+          "startTimeGMT": "2024-03-31T23:56:49.0",
+          "distance": 1000.0,
+          "duration": 1670.085,
+          "movingDuration": 1670.085,
+          "elapsedDuration": 1671.518,
+          "elevationGain": 0.0,
+          "elevationLoss": 0.0,
+          "averageSpeed": 0.5989999771118164,
+          "averageMovingSpeed": 0.5987719327995453,
+          "maxSpeed": 0.0,
+          "calories": 320.0,
+          "averageHR": 126.0,
+          "maxHR": 141.0,
+          "minHR": 95.0,
+          "averageSwimCadence": 0.0,
+          "maxSwimCadence": 0.0,
+          "averagePower": 0.0,
+          "maxPower": 0.0,
+          "minActivityLapDuration": 1670.085
+        }
+      }
+    }
+  ]
+}
