@@ -942,6 +942,19 @@ body.horror-theme .horror-garmin-page-meta {
   font-size: 0.88rem;
 }
 
+body.horror-theme .horror-garmin-sport-block {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px dashed rgba(120, 40, 40, 0.35);
+}
+
+body.horror-theme .horror-garmin-sport-title {
+  font-size: 1.75rem;
+  color: #ff6666;
+  margin: 0 0 1.25rem;
+  letter-spacing: 0.06em;
+}
+
 body.horror-theme .horror-garmin-year {
   margin-bottom: 2.5rem;
 }
