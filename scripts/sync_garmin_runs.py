@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch running activities from Garmin Personal API → assets/recent-runs.json (stdlib only)."""
+"""Garmin Personal API → assets/garmin-activities.json (+ running snapshot for index)."""
 from __future__ import annotations
 
 import json
@@ -12,13 +12,21 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-OUT_PATH = os.path.join(ROOT, "assets", "recent-runs.json")
+ACTIVITIES_PATH = os.path.join(ROOT, "assets", "garmin-activities.json")
+RUNNING_SNAPSHOT_PATH = os.path.join(ROOT, "assets", "recent-runs.json")
 PAGE_SIZE = 20
-ACTIVITY_TYPE = os.environ.get("GARMIN_ACTIVITY_TYPE", "running")
-RUN_DAYS = int(os.environ.get("GARMIN_RUN_DAYS", "365"))
-RUN_MAX = int(os.environ.get("GARMIN_RUN_MAX", "200"))
+
+RUN_DAYS = int(os.environ.get("GARMIN_RUN_DAYS", "1825"))
+MAX_PER_TYPE = int(os.environ.get("GARMIN_MAX_PER_TYPE", "500"))
 FETCH_DETAIL = os.environ.get("GARMIN_FETCH_DETAIL", "1").strip() not in ("0", "false", "False")
-DETAIL_SLEEP = float(os.environ.get("GARMIN_DETAIL_SLEEP", "0.15"))
+DETAIL_SLEEP = float(os.environ.get("GARMIN_DETAIL_SLEEP", "0.12"))
+
+SPORT_API_TYPES: dict[str, list[str]] = {
+    "running": ["running", "trail_running", "treadmill_running", "track_running"],
+    "swimming": ["lap_swimming", "open_water_swimming", "swimming"],
+    "boxing": ["boxing", "fitness_boxing", "cardio_boxing", "mma"],
+}
+SPORT_LABELS = {"running": "跑步", "swimming": "游泳", "boxing": "拳击"}
 
 
 def resolve_base() -> str:
@@ -108,7 +116,14 @@ class Client:
         except urllib.error.URLError as e:
             raise RuntimeError(f"Network error for {url}: {e}") from e
 
-    def search_activities(self, start: int, limit: int, start_date: str, end_date: str) -> list[dict]:
+    def search_activities(
+        self,
+        start: int,
+        limit: int,
+        start_date: str,
+        end_date: str,
+        activity_type: str,
+    ) -> list[dict]:
         raw = self.request(
             "GET",
             "/activitylist-service/activities/search/activities",
@@ -117,7 +132,7 @@ class Client:
                 "limit": limit,
                 "startDate": start_date,
                 "endDate": end_date,
-                "activityType": ACTIVITY_TYPE,
+                "activityType": activity_type,
             },
         )
         parsed = json.loads(raw.decode("utf-8"))
@@ -149,11 +164,6 @@ def obtain_token(base: str, api_key: str) -> str:
     except urllib.error.HTTPError as e:
         body = e.read()[:500].decode("utf-8", errors="replace")
         print(f"Token HTTP {e.code} from {token_url}: {body}", file=sys.stderr)
-        if ".garmin.com" in base and e.code in (401, 403, 404, 526):
-            print(
-                "Hint: Key region must match GARMIN_REGION (cn vs com).",
-                file=sys.stderr,
-            )
         raise SystemExit(1) from e
     if not token.startswith("eyJ"):
         print(f"Unexpected token response: {token[:80]!r}", file=sys.stderr)
@@ -161,15 +171,21 @@ def obtain_token(base: str, api_key: str) -> str:
     return token
 
 
-def collect_activities(client: Client, start_date: date, end_date: date) -> list[dict]:
+def collect_for_api_type(
+    client: Client,
+    start_date: date,
+    end_date: date,
+    api_type: str,
+    max_count: int,
+) -> list[dict]:
     start_s = start_date.isoformat()
     end_s = end_date.isoformat()
     all_items: list[dict] = []
     offset = 0
-    while len(all_items) < RUN_MAX:
-        page_limit = min(PAGE_SIZE, RUN_MAX - len(all_items))
-        batch = client.search_activities(offset, page_limit, start_s, end_s)
-        print(f"Fetched {len(batch)} activities (offset={offset})", file=sys.stderr)
+    while len(all_items) < max_count:
+        page_limit = min(PAGE_SIZE, max_count - len(all_items))
+        batch = client.search_activities(offset, page_limit, start_s, end_s, api_type)
+        print(f"  {api_type}: +{len(batch)} (offset={offset})", file=sys.stderr)
         if not batch:
             break
         all_items.extend(batch)
@@ -179,7 +195,8 @@ def collect_activities(client: Client, start_date: date, end_date: date) -> list
     return all_items
 
 
-def build_run_record(a: dict, detail: dict | None) -> dict:
+def build_activity_record(a: dict, detail: dict | None, sport_key: str) -> dict:
+    label = SPORT_LABELS.get(sport_key, sport_key)
     start_local = pick(a, ["startTimeLocal", "beginTimestamp", "startTime"])
     date_str, time_str, y, mo, d = parse_start_parts(start_local)
     distance_m = pick(a, ["distance", "sumDistance"])
@@ -196,7 +213,8 @@ def build_run_record(a: dict, detail: dict | None) -> dict:
 
     return {
         "id": act_id,
-        "name": str(pick(a, ["activityName", "name"]) or (detail or {}).get("activityName") or "跑步"),
+        "sport": sport_key,
+        "name": str(pick(a, ["activityName", "name"]) or (detail or {}).get("activityName") or label),
         "date": date_str,
         "timeLocal": time_str,
         "year": y,
@@ -209,6 +227,22 @@ def build_run_record(a: dict, detail: dict | None) -> dict:
         "list": a,
         "detail": detail,
     }
+
+
+def enrich_with_details(client: Client, items: list[dict], sport_key: str) -> list[dict]:
+    out = []
+    for i, a in enumerate(items):
+        act_id = pick(a, ["activityId", "activityID", "id"])
+        detail = None
+        if FETCH_DETAIL and act_id is not None:
+            try:
+                detail = client.activity_detail(int(act_id))
+            except (ValueError, TypeError):
+                detail = None
+            if DETAIL_SLEEP > 0 and i + 1 < len(items):
+                time.sleep(DETAIL_SLEEP)
+        out.append(build_activity_record(a, detail, sport_key))
+    return out
 
 
 def main() -> int:
@@ -226,53 +260,82 @@ def main() -> int:
     end_date = date.today()
     start_date = end_date - timedelta(days=max(1, RUN_DAYS))
     print(
-        f"Range {start_date} .. {end_date}, max {RUN_MAX}, detail={FETCH_DETAIL}",
+        f"Range {start_date} .. {end_date} ({RUN_DAYS}d), "
+        f"max {MAX_PER_TYPE}/sport, detail={FETCH_DETAIL}",
         file=sys.stderr,
     )
 
+    sports_out: dict[str, dict] = {}
+
     try:
-        items = collect_activities(client, start_date, end_date)
-    except urllib.error.HTTPError as e:
-        body = e.read()[:500].decode("utf-8", errors="replace")
-        print(f"Activities HTTP {e.code}: {body}", file=sys.stderr)
-        return 1
+        for sport_key, api_types in SPORT_API_TYPES.items():
+            print(f"Sport group: {sport_key} ({SPORT_LABELS[sport_key]})", file=sys.stderr)
+            merged: dict[str, dict] = {}
+            per_type_budget = max(50, MAX_PER_TYPE // max(1, len(api_types)))
+            for api_type in api_types:
+                try:
+                    batch = collect_for_api_type(
+                        client, start_date, end_date, api_type, per_type_budget
+                    )
+                except urllib.error.HTTPError as e:
+                    body = e.read()[:200].decode("utf-8", errors="replace")
+                    print(f"  skip {api_type}: HTTP {e.code} {body}", file=sys.stderr)
+                    continue
+                for a in batch:
+                    aid = str(pick(a, ["activityId", "activityID", "id"]) or id(a))
+                    merged[aid] = a
+                if len(merged) >= MAX_PER_TYPE:
+                    break
+
+            raw_list = list(merged.values())[:MAX_PER_TYPE]
+            print(f"  unique activities: {len(raw_list)}", file=sys.stderr)
+            activities = enrich_with_details(client, raw_list, sport_key)
+            activities.sort(
+                key=lambda r: (r.get("date") or "", r.get("timeLocal") or ""),
+                reverse=True,
+            )
+            sports_out[sport_key] = {
+                "label": SPORT_LABELS[sport_key],
+                "apiTypes": api_types,
+                "total": len(activities),
+                "activities": activities,
+            }
     except RuntimeError as e:
         print(str(e), file=sys.stderr)
         return 1
-
-    runs = []
-    for i, a in enumerate(items):
-        act_id = pick(a, ["activityId", "activityID", "id"])
-        detail = None
-        if FETCH_DETAIL and act_id is not None:
-            try:
-                detail = client.activity_detail(int(act_id))
-            except (ValueError, TypeError):
-                detail = None
-            if DETAIL_SLEEP > 0 and i + 1 < len(items):
-                time.sleep(DETAIL_SLEEP)
-
-        runs.append(build_run_record(a, detail))
-
-    runs.sort(key=lambda r: (r.get("date") or "", r.get("timeLocal") or ""), reverse=True)
 
     payload = {
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "garmin-connect-personal-api",
         "apiBase": base,
-        "activityFilter": ACTIVITY_TYPE,
         "rangeStart": start_date.isoformat(),
         "rangeEnd": end_date.isoformat(),
-        "total": len(runs),
-        "runs": runs,
+        "rangeDays": RUN_DAYS,
+        "sports": sports_out,
     }
 
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    running_list = sports_out.get("running", {}).get("activities", [])
+    snapshot = {
+        "updatedAt": payload["updatedAt"],
+        "source": payload["source"],
+        "apiBase": base,
+        "activityFilter": "running",
+        "rangeStart": payload["rangeStart"],
+        "rangeEnd": payload["rangeEnd"],
+        "total": len(running_list),
+        "runs": running_list,
+    }
 
-    print(f"Wrote {len(runs)} run(s) to {OUT_PATH}")
+    os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
+    for path, data in (
+        (ACTIVITIES_PATH, payload),
+        (RUNNING_SNAPSHOT_PATH, snapshot),
+    ):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"Wrote {path}", file=sys.stderr)
+
     return 0
 
 
