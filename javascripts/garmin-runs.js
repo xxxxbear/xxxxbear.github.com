@@ -18,7 +18,8 @@
     var head = el("div", "horror-garmin-head");
     head.appendChild(el("strong", null, "最近跑步"));
     var updated = S.metaLine(data) || "尚未同步佳明数据";
-    if (runs.length) updated += " · 跑步 " + runs.length + " 条";
+    var runTotal = S.runningTotal(data);
+    if (runTotal) updated += " · 跑步 " + runTotal + " 条";
     head.appendChild(el("small", null, updated));
     container.appendChild(head);
 
@@ -52,7 +53,7 @@
   function boot() {
     var container = document.getElementById("garmin-runs");
     if (!container || !S) return;
-    S.loadData()
+    S.loadIndexSnapshot()
       .then(function (data) {
         render(container, data);
       })
