@@ -1,23 +1,12 @@
 (function () {
-  var DATA_URL = "data/recent-runs.json";
+  var S = window.GarminRunsShared;
+  var PREVIEW = 3;
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
     if (text != null) node.textContent = text;
     return node;
-  }
-
-  function formatRunLine(run) {
-    var parts = [];
-    if (run.date) {
-      parts.push(run.timeLocal ? run.date + " " + run.timeLocal : run.date);
-    }
-    if (run.distanceKm != null) parts.push(run.distanceKm + " km");
-    if (run.pace) parts.push(run.pace + " /km");
-    if (run.durationMin != null) parts.push(run.durationMin + " min");
-    if (run.avgHr != null) parts.push("HR " + run.avgHr);
-    return parts.join(" · ");
   }
 
   function render(container, data) {
@@ -29,50 +18,45 @@
     var updated = data.updatedAt
       ? "同步 " + data.updatedAt.replace("T", " ").replace("Z", " UTC")
       : "尚未同步佳明数据";
+    if (data.total != null) updated += " · 档案共 " + data.total + " 条";
     head.appendChild(el("small", null, updated));
     container.appendChild(head);
 
     if (!data.runs || !data.runs.length) {
       container.appendChild(
-        el(
-          "p",
-          "horror-garmin-empty",
-          data.hint || "本地运行 scripts/fetch-garmin-runs.ps1 后上传 data/recent-runs.json。"
-        )
+        el("p", "horror-garmin-empty", data.hint || "运行 GitHub Actions 同步佳明数据。")
       );
       return;
     }
 
     var list = el("ul", "horror-garmin-list");
-    data.runs.forEach(function (run) {
+    data.runs.slice(0, PREVIEW).forEach(function (run) {
       var li = el("li", "horror-garmin-item");
       li.appendChild(el("span", "horror-garmin-name", run.name || "跑步"));
-      li.appendChild(el("span", "horror-garmin-meta", formatRunLine(run)));
+      li.appendChild(el("span", "horror-garmin-meta", S.formatRunLine(run)));
       list.appendChild(li);
     });
     container.appendChild(list);
-  }
 
-  function renderError(container, message) {
-    container.replaceChildren();
-    container.removeAttribute("aria-busy");
-    container.appendChild(el("p", "horror-garmin-empty", message));
+    var more = el("p", "horror-garmin-more");
+    var link = document.createElement("a");
+    link.href = "running.html";
+    link.textContent = "查看完整档案（按年月日 · 全部字段）→";
+    more.appendChild(link);
+    container.appendChild(more);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     var container = document.getElementById("garmin-runs");
-    if (!container) return;
+    if (!container || !S) return;
 
-    fetch(DATA_URL, { cache: "no-store" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
+    S.loadData()
       .then(function (data) {
         render(container, data);
       })
       .catch(function () {
-        renderError(container, "跑步数据暂不可用（缺少 data/recent-runs.json）。");
+        container.replaceChildren();
+        container.appendChild(el("p", "horror-garmin-empty", "跑步数据暂不可用。"));
       });
   });
 })();
