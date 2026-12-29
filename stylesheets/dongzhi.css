@@ -878,6 +878,22 @@ body.horror-theme .horror-garmin-empty {
   font-size: 0.9rem;
 }
 
+body.horror-theme .horror-garmin-empty.is-error {
+  color: #ff9999;
+  line-height: 1.55;
+}
+
+body.horror-theme .horror-garmin-fields-wrap {
+  margin-bottom: 0.5rem;
+}
+
+body.horror-theme .horror-garmin-fields-wrap summary {
+  cursor: pointer;
+  color: rgba(255, 180, 180, 0.85);
+  font-size: 0.82rem;
+  margin-bottom: 0.35rem;
+}
+
 body.horror-theme .horror-garmin-list {
   list-style: none;
   margin: 0;
