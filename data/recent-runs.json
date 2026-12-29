@@ -1,0 +1,7 @@
+{
+  "updatedAt": null,
+  "source": "garmin-connect-personal-api",
+  "activityFilter": "running",
+  "runs": [],
+  "hint": "在本地设置 GARMIN_PERSONAL_API_KEY 后运行 scripts/fetch-garmin-runs.ps1，再上传此文件到 GitHub。"
+}
