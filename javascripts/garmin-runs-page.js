@@ -120,7 +120,7 @@
       })
       .catch(function () {
         container.replaceChildren();
-        container.appendChild(el("p", "horror-garmin-empty", "无法加载 data/recent-runs.json。"));
+        container.appendChild(el("p", "horror-garmin-empty", "无法加载 assets/recent-runs.json。"));
       });
   });
 })();
