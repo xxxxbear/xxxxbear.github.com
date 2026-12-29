@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       force_full_sync:
-        description: "Full 5y re-sync (ignore incremental)"
+        description: "Full 10y re-sync (ignore incremental)"
         type: boolean
         default: false
   schedule:
@@ -32,8 +32,8 @@ jobs:
       - name: Fetch recent runs from Garmin
         env:
           GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
-          GARMIN_RUN_DAYS: "1825"
-          GARMIN_MAX_PER_TYPE: "500"
+          GARMIN_RUN_DAYS: "3650"
+          GARMIN_MAX_PER_TYPE: "1000"
           GARMIN_FETCH_DETAIL: "1"
           GARMIN_INCREMENTAL: "1"
           GARMIN_FORCE_FULL: ${{ github.event.inputs.force_full_sync == 'true' && '1' || '0' }}
@@ -44,9 +44,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/garmin-activities.json assets/recent-runs.json
+          git add assets/garmin assets/recent-runs.json
+          if [ -f assets/garmin-activities.json ]; then
+            git rm -f assets/garmin-activities.json || true
+          fi
           if git diff --staged --quiet; then
-            echo "No changes to assets/recent-runs.json"
+            echo "No changes to Garmin assets"
             exit 0
           fi
           git commit -m "chore: sync Garmin recent runs"
