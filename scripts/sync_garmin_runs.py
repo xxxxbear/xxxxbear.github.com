@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch running activities from Garmin Personal API → data/recent-runs.json (stdlib only)."""
+"""Fetch running activities from Garmin Personal API → assets/recent-runs.json (stdlib only)."""
 from __future__ import annotations
 
 import json
@@ -12,10 +12,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-OUT_PATHS = [
-    os.path.join(ROOT, "assets", "recent-runs.json"),
-    os.path.join(ROOT, "data", "recent-runs.json"),
-]
+OUT_PATH = os.path.join(ROOT, "assets", "recent-runs.json")
 PAGE_SIZE = 20
 ACTIVITY_TYPE = os.environ.get("GARMIN_ACTIVITY_TYPE", "running")
 RUN_DAYS = int(os.environ.get("GARMIN_RUN_DAYS", "365"))
@@ -270,12 +267,12 @@ def main() -> int:
         "runs": runs,
     }
 
-    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-    for out_path in OUT_PATHS:
-        os.makedirs(os.path.dirname(out_path), exist_ok=True)
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(text)
-        print(f"Wrote {len(runs)} run(s) to {out_path}")
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    print(f"Wrote {len(runs)} run(s) to {OUT_PATH}")
     return 0
 
 
