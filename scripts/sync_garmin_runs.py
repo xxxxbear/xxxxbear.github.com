@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Garmin Personal API → assets/garmin-activities.json (+ running snapshot for index)."""
+"""Garmin Personal API → assets/garmin/{sport}/{YYYY-MM}.json + manifest (+ index snapshot)."""
 from __future__ import annotations
 
 import json
@@ -12,12 +12,14 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-ACTIVITIES_PATH = os.path.join(ROOT, "assets", "garmin-activities.json")
+GARMIN_DIR = os.path.join(ROOT, "assets", "garmin")
+MANIFEST_PATH = os.path.join(GARMIN_DIR, "manifest.json")
+LEGACY_BUNDLE_PATH = os.path.join(ROOT, "assets", "garmin-activities.json")
 RUNNING_SNAPSHOT_PATH = os.path.join(ROOT, "assets", "recent-runs.json")
 PAGE_SIZE = 20
 
-RUN_DAYS = int(os.environ.get("GARMIN_RUN_DAYS", "1825"))
-MAX_PER_TYPE = int(os.environ.get("GARMIN_MAX_PER_TYPE", "500"))
+RUN_DAYS = int(os.environ.get("GARMIN_RUN_DAYS", "3650"))
+MAX_PER_TYPE = int(os.environ.get("GARMIN_MAX_PER_TYPE", "1000"))
 FETCH_DETAIL = os.environ.get("GARMIN_FETCH_DETAIL", "1").strip() not in ("0", "false", "False")
 DETAIL_LIMIT = int(os.environ.get("GARMIN_DETAIL_LIMIT", "0"))
 DETAIL_SLEEP = float(os.environ.get("GARMIN_DETAIL_SLEEP", "0.12"))
@@ -233,16 +235,101 @@ def build_activity_record(a: dict, detail: dict | None, sport_key: str) -> dict:
     }
 
 
-def load_existing_payload() -> dict | None:
-    if not os.path.isfile(ACTIVITIES_PATH):
+def load_manifest() -> dict | None:
+    if not os.path.isfile(MANIFEST_PATH):
         return None
     try:
-        with open(ACTIVITIES_PATH, encoding="utf-8") as f:
+        with open(MANIFEST_PATH, encoding="utf-8") as f:
             data = json.load(f)
         return data if isinstance(data, dict) else None
     except (OSError, json.JSONDecodeError) as e:
-        print(f"Could not read existing JSON: {e}", file=sys.stderr)
+        print(f"Could not read manifest: {e}", file=sys.stderr)
         return None
+
+
+def shard_path(sport_key: str, period: str) -> str:
+    return os.path.join(GARMIN_DIR, sport_key, f"{period}.json")
+
+
+def month_period(activity: dict) -> str:
+    d = activity.get("date") or ""
+    if isinstance(d, str) and len(d) >= 7:
+        return d[:7]
+    return "unknown"
+
+
+def load_sport_activities(sport_key: str, manifest: dict | None) -> list[dict]:
+    if manifest:
+        periods = (manifest.get("months") or {}).get(sport_key) or []
+        out: list[dict] = []
+        for period in periods:
+            path = shard_path(sport_key, period)
+            if not os.path.isfile(path):
+                continue
+            try:
+                with open(path, encoding="utf-8") as f:
+                    blob = json.load(f)
+                acts = blob.get("activities") if isinstance(blob, dict) else []
+                if isinstance(acts, list):
+                    out.extend(a for a in acts if isinstance(a, dict))
+            except (OSError, json.JSONDecodeError) as e:
+                print(f"Skip shard {path}: {e}", file=sys.stderr)
+        return out
+
+    if os.path.isfile(LEGACY_BUNDLE_PATH):
+        try:
+            with open(LEGACY_BUNDLE_PATH, encoding="utf-8") as f:
+                data = json.load(f)
+            block = (data.get("sports") or {}).get(sport_key) or {}
+            acts = block.get("activities") or []
+            return [a for a in acts if isinstance(a, dict)]
+        except (OSError, json.JSONDecodeError):
+            pass
+    return []
+
+
+def write_sport_shards(sport_key: str, activities: list[dict]) -> list[str]:
+    buckets: dict[str, list[dict]] = {}
+    for a in activities:
+        buckets.setdefault(month_period(a), []).append(a)
+
+    sport_dir = os.path.join(GARMIN_DIR, sport_key)
+    os.makedirs(sport_dir, exist_ok=True)
+
+    for period, items in buckets.items():
+        items.sort(
+            key=lambda r: (r.get("date") or "", r.get("timeLocal") or ""),
+            reverse=True,
+        )
+        path = shard_path(sport_key, period)
+        blob = {"sport": sport_key, "period": period, "activities": items}
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(blob, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+
+    if os.path.isdir(sport_dir):
+        keep = set(buckets.keys())
+        for name in os.listdir(sport_dir):
+            if not name.endswith(".json"):
+                continue
+            period = name[:-5]
+            if period not in keep:
+                os.remove(os.path.join(sport_dir, name))
+                print(f"Removed empty/old shard {sport_key}/{name}", file=sys.stderr)
+
+    return sorted(buckets.keys(), reverse=True)
+
+
+def has_existing_store() -> bool:
+    if os.path.isfile(MANIFEST_PATH):
+        return True
+    if os.path.isfile(LEGACY_BUNDLE_PATH):
+        return True
+    if os.path.isdir(GARMIN_DIR):
+        for name in os.listdir(GARMIN_DIR):
+            if name in SPORT_API_TYPES and os.path.isdir(os.path.join(GARMIN_DIR, name)):
+                return True
+    return False
 
 
 def latest_activity_date(activities: list[dict]) -> date | None:
@@ -322,8 +409,8 @@ def main() -> int:
 
     end_date = date.today()
     window_start = end_date - timedelta(days=max(1, RUN_DAYS))
-    existing_payload = load_existing_payload()
-    use_incremental = INCREMENTAL and not FORCE_FULL and existing_payload is not None
+    manifest = load_manifest()
+    use_incremental = INCREMENTAL and not FORCE_FULL and has_existing_store()
     sync_mode = "incremental" if use_incremental else "full"
 
     print(
@@ -337,10 +424,7 @@ def main() -> int:
     try:
         for sport_key, api_types in SPORT_API_TYPES.items():
             print(f"Sport group: {sport_key} ({SPORT_LABELS[sport_key]})", file=sys.stderr)
-            prev_acts: list[dict] = []
-            if use_incremental and existing_payload:
-                block = (existing_payload.get("sports") or {}).get(sport_key) or {}
-                prev_acts = block.get("activities") or []
+            prev_acts: list[dict] = load_sport_activities(sport_key, manifest) if use_incremental else []
 
             by_id = activities_by_id(prev_acts)
             fetch_start = window_start
@@ -379,48 +463,65 @@ def main() -> int:
 
             activities = prune_and_cap(list(by_id.values()), window_start)
             print(f"  stored after merge: {len(activities)}", file=sys.stderr)
+            month_periods = write_sport_shards(sport_key, activities)
             sports_out[sport_key] = {
                 "label": SPORT_LABELS[sport_key],
-                "apiTypes": api_types,
                 "total": len(activities),
-                "activities": activities,
+                "months": month_periods,
             }
     except RuntimeError as e:
         print(str(e), file=sys.stderr)
         return 1
 
-    payload = {
-        "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    manifest_payload = {
+        "updatedAt": updated_at,
         "source": "garmin-connect-personal-api",
         "apiBase": base,
         "syncMode": sync_mode,
+        "storage": "monthly-shards",
         "rangeStart": window_start.isoformat(),
         "rangeEnd": end_date.isoformat(),
         "rangeDays": RUN_DAYS,
-        "sports": sports_out,
+        "sportKeys": list(SPORT_API_TYPES.keys()),
+        "months": {k: v["months"] for k, v in sports_out.items()},
+        "totals": {k: v["total"] for k, v in sports_out.items()},
     }
 
-    running_list = sports_out.get("running", {}).get("activities", [])
+    os.makedirs(GARMIN_DIR, exist_ok=True)
+    with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
+        json.dump(manifest_payload, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"Wrote {MANIFEST_PATH}", file=sys.stderr)
+
+    running_all = load_sport_activities("running", manifest_payload)
+    running_preview = sorted(
+        running_all,
+        key=lambda r: (r.get("date") or "", r.get("timeLocal") or ""),
+        reverse=True,
+    )[:5]
     snapshot = {
-        "updatedAt": payload["updatedAt"],
-        "source": payload["source"],
+        "updatedAt": updated_at,
+        "source": "garmin-connect-personal-api",
         "apiBase": base,
         "activityFilter": "running",
-        "rangeStart": payload["rangeStart"],
-        "rangeEnd": payload["rangeEnd"],
-        "total": len(running_list),
-        "runs": running_list,
+        "manifest": "/assets/garmin/manifest.json",
+        "rangeStart": manifest_payload["rangeStart"],
+        "rangeEnd": manifest_payload["rangeEnd"],
+        "total": sports_out.get("running", {}).get("total", 0),
+        "runs": running_preview,
     }
+    with open(RUNNING_SNAPSHOT_PATH, "w", encoding="utf-8") as f:
+        json.dump(snapshot, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"Wrote {RUNNING_SNAPSHOT_PATH}", file=sys.stderr)
 
-    os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
-    for path, data in (
-        (ACTIVITIES_PATH, payload),
-        (RUNNING_SNAPSHOT_PATH, snapshot),
-    ):
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-        print(f"Wrote {path}", file=sys.stderr)
+    if os.path.isfile(LEGACY_BUNDLE_PATH):
+        try:
+            os.remove(LEGACY_BUNDLE_PATH)
+            print(f"Removed legacy {LEGACY_BUNDLE_PATH}", file=sys.stderr)
+        except OSError:
+            pass
 
     return 0
 
