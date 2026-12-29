@@ -1,0 +1,7 @@
+{
+  "updatedAt": null,
+  "source": "garmin-connect-personal-api",
+  "activityFilter": "running",
+  "runs": [],
+  "hint": "运行 GitHub Actions「Sync Garmin runs」后此处会自动更新。"
+}
