@@ -907,6 +907,109 @@ body.horror-theme .horror-garmin-meta {
   font-variant-numeric: tabular-nums;
 }
 
+body.horror-theme .horror-garmin-more {
+  margin: 0.85rem 0 0;
+  font-size: 0.9rem;
+}
+
+body.horror-theme .horror-garmin-more a {
+  color: #ffaaaa;
+}
+
+body.horror-theme .horror-garmin-archive {
+  margin-top: 1rem;
+}
+
+body.horror-theme .horror-garmin-page-meta {
+  margin-bottom: 1.25rem;
+  color: rgba(200, 160, 160, 0.75);
+  font-size: 0.88rem;
+}
+
+body.horror-theme .horror-garmin-year {
+  margin-bottom: 2.5rem;
+}
+
+body.horror-theme .horror-garmin-year-title {
+  font-size: 1.65rem;
+  color: #ff7777;
+  border-bottom: 1px solid rgba(120, 40, 40, 0.45);
+  padding-bottom: 0.35rem;
+  margin: 0 0 1rem;
+}
+
+body.horror-theme .horror-garmin-month {
+  margin: 0 0 1.5rem 1rem;
+}
+
+body.horror-theme .horror-garmin-month-title {
+  font-size: 1.25rem;
+  color: #ff9999;
+  margin: 0 0 0.75rem;
+}
+
+body.horror-theme .horror-garmin-day {
+  margin: 0 0 1.25rem 0.75rem;
+}
+
+body.horror-theme .horror-garmin-day-title {
+  font-size: 1rem;
+  color: #e8b0b0;
+  margin: 0 0 0.65rem;
+}
+
+body.horror-theme .horror-garmin-activity {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(100, 30, 30, 0.4);
+  border-left: 4px solid rgba(255, 80, 80, 0.5);
+}
+
+body.horror-theme .horror-garmin-activity-head h4 {
+  margin: 0 0 0.25rem;
+  color: #f5d8d8;
+}
+
+body.horror-theme .horror-garmin-activity-head p {
+  margin: 0 0 0.65rem;
+}
+
+body.horror-theme .horror-garmin-fields-title {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 0.82rem;
+  color: rgba(255, 140, 140, 0.85);
+  letter-spacing: 0.04em;
+}
+
+body.horror-theme .horror-garmin-fields {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  margin-bottom: 0.5rem;
+}
+
+body.horror-theme .horror-garmin-fields th,
+body.horror-theme .horror-garmin-fields td {
+  border: 1px solid rgba(80, 25, 25, 0.45);
+  padding: 0.35rem 0.5rem;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+body.horror-theme .horror-garmin-fields th {
+  width: 38%;
+  color: rgba(220, 170, 170, 0.9);
+  background: rgba(30, 8, 8, 0.55);
+  font-weight: 600;
+  text-align: left;
+}
+
+body.horror-theme .horror-garmin-fields td {
+  color: rgba(230, 200, 200, 0.85);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
 body.horror-theme .horror-garmin-form {
   padding: 1.25rem 1.35rem;
   border: 1px solid rgba(120, 40, 40, 0.45);
