@@ -14,10 +14,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check Garmin secret
+        env:
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
+        run: |
+          if [ -z "$GARMIN_PERSONAL_API_KEY" ]; then
+            echo "::error::Secret GARMIN_PERSONAL_API_KEY is empty. Create it under Settings → Secrets → Actions."
+            exit 1
+          fi
+
       - name: Fetch recent runs from Garmin
         env:
           GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
           GARMIN_RUN_LIMIT: "5"
+          # com = connect.garmin.com  |  cn = connect.garmin.cn (大陆 Key 必须用 cn)
+          GARMIN_REGION: "cn"
         run: python3 scripts/sync_garmin_runs.py
 
       - name: Commit and push if changed
