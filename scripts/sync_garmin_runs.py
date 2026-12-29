@@ -10,10 +10,19 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-BASE = "https://personal.connectapi.garmin.com"
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "recent-runs.json")
 LIMIT = int(os.environ.get("GARMIN_RUN_LIMIT", "5"))
 ACTIVITY_TYPE = os.environ.get("GARMIN_ACTIVITY_TYPE", "running")
+
+
+def resolve_base() -> str:
+    override = os.environ.get("GARMIN_API_BASE", "").strip().rstrip("/")
+    if override:
+        return override
+    region = os.environ.get("GARMIN_REGION", "com").strip().lower()
+    if region in ("cn", "china", "zh", "chinese"):
+        return "https://personal.connectapi.garmin.cn"
+    return "https://personal.connectapi.garmin.com"
 
 
 def pick(row: dict, keys: list[str]):
@@ -49,44 +58,70 @@ def pace_str(distance_m, duration_sec) -> str | None:
 
 def http(method: str, url: str, headers: dict, body: bytes | None = None) -> bytes:
     req = urllib.request.Request(url, data=body, method=method, headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return resp.read()
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return resp.read()
+    except urllib.error.HTTPError:
+        raise
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"Network error for {url}: {e}") from e
 
 
 def main() -> int:
+    base = resolve_base()
+    print(f"Garmin API base: {base}", file=sys.stderr)
+
     api_key = os.environ.get("GARMIN_PERSONAL_API_KEY", "").strip()
     if not api_key:
-        print("GARMIN_PERSONAL_API_KEY is not set", file=sys.stderr)
+        print(
+            "GARMIN_PERSONAL_API_KEY is not set. Add it under Settings → Secrets → Actions.",
+            file=sys.stderr,
+        )
         return 1
 
+    token_url = f"{base}/personalapitoken-service/personal-api/personal-api-key/token"
     try:
         token = http(
             "POST",
-            f"{BASE}/personalapitoken-service/personal-api/personal-api-key/token",
+            token_url,
             {"Authorization": f"ApiKey {api_key}"},
         ).decode("utf-8", errors="replace").strip()
     except urllib.error.HTTPError as e:
-        print(f"Token HTTP {e.code}: {e.read()[:300]!r}", file=sys.stderr)
+        body = e.read()[:500].decode("utf-8", errors="replace")
+        print(f"Token HTTP {e.code} from {token_url}: {body}", file=sys.stderr)
+        if ".garmin.com" in base and e.code in (401, 403, 526):
+            print(
+                "Hint: if your Key was created on connect.garmin.cn, set GARMIN_REGION=cn in the workflow.",
+                file=sys.stderr,
+            )
+        return 1
+    except RuntimeError as e:
+        print(str(e), file=sys.stderr)
         return 1
 
     if not token.startswith("eyJ"):
-        print("Unexpected token response", file=sys.stderr)
+        print(f"Unexpected token response: {token[:80]!r}", file=sys.stderr)
         return 1
 
     q = urllib.parse.urlencode(
         {"start": 0, "limit": max(1, min(LIMIT, 20)), "activityType": ACTIVITY_TYPE}
     )
     try:
+        act_url = f"{base}/activitylist-service/activities/search/activities?{q}"
         raw = http(
             "GET",
-            f"{BASE}/activitylist-service/activities/search/activities?{q}",
+            act_url,
             {
                 "Authorization": f"Bearer {token}",
                 "Accept": "application/json",
             },
         )
     except urllib.error.HTTPError as e:
-        print(f"Activities HTTP {e.code}: {e.read()[:300]!r}", file=sys.stderr)
+        body = e.read()[:500].decode("utf-8", errors="replace")
+        print(f"Activities HTTP {e.code}: {body}", file=sys.stderr)
+        return 1
+    except RuntimeError as e:
+        print(str(e), file=sys.stderr)
         return 1
 
     parsed = json.loads(raw.decode("utf-8"))
@@ -127,6 +162,7 @@ def main() -> int:
     payload = {
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "garmin-connect-personal-api",
+        "apiBase": base,
         "activityFilter": ACTIVITY_TYPE,
         "runs": runs,
     }
