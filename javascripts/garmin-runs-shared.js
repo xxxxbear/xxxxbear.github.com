@@ -1,11 +1,31 @@
 /* Shared Garmin activity display (index + archive pages). */
 window.GarminRunsShared = {
-  DATA_URLS: ["/assets/garmin-activities.json", "/assets/recent-runs.json"],
+  MANIFEST_URL: "/assets/garmin/manifest.json",
+  LEGACY_BUNDLE_URL: "/assets/garmin-activities.json",
+  SNAPSHOT_URL: "/assets/recent-runs.json",
 
   SPORT_LABELS: {
     running: "跑步",
     swimming: "游泳",
     boxing: "拳击",
+  },
+
+  shardUrl: function (sportKey, period) {
+    return "/assets/garmin/" + sportKey + "/" + period + ".json";
+  },
+
+  fetchJson: function (url) {
+    return fetch(url, { cache: "no-store", credentials: "same-origin" }).then(function (res) {
+      if (!res.ok) throw new Error(url + " HTTP " + res.status);
+      return res.text();
+    }).then(function (text) {
+      if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error("JSON 解析失败: " + e.message);
+      }
+    });
   },
 
   formatRunLine: function (run) {
@@ -88,28 +108,43 @@ window.GarminRunsShared = {
     return n + " 月";
   },
 
+  periodTitle: function (period) {
+    if (!period || period === "unknown") return "未知日期";
+    var parts = String(period).split("-");
+    if (parts.length >= 2) return parts[0] + " 年 " + window.GarminRunsShared.monthLabel(parts[1]);
+    return period;
+  },
+
+  loadManifest: function () {
+    return window.GarminRunsShared.fetchJson(window.GarminRunsShared.MANIFEST_URL);
+  },
+
+  loadMonthShard: function (sportKey, period) {
+    return window.GarminRunsShared
+      .fetchJson(window.GarminRunsShared.shardUrl(sportKey, period))
+      .then(function (blob) {
+        return (blob && blob.activities) || [];
+      });
+  },
+
+  /** 首页：只拉小快照，不下载全量或分片。 */
+  loadIndexSnapshot: function () {
+    var S = window.GarminRunsShared;
+    return S.fetchJson(S.SNAPSHOT_URL).catch(function () {
+      return S.loadLegacyBundle();
+    });
+  },
+
+  /** 旧单文件全量（兼容未迁移仓库） */
+  loadLegacyBundle: function () {
+    return window.GarminRunsShared.fetchJson(window.GarminRunsShared.LEGACY_BUNDLE_URL);
+  },
+
   loadData: function () {
-    var urls = window.GarminRunsShared.DATA_URLS;
-    function tryNext(i) {
-      if (i >= urls.length) {
-        return Promise.reject(new Error("garmin-activities.json / recent-runs.json not found"));
-      }
-      return fetch(urls[i], { cache: "no-store", credentials: "same-origin" })
-        .then(function (res) {
-          if (!res.ok) return tryNext(i + 1);
-          return res.text();
-        })
-        .then(function (text) {
-          if (typeof text !== "string") return text;
-          if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
-          try {
-            return JSON.parse(text);
-          } catch (e) {
-            return Promise.reject(new Error("JSON 解析失败: " + e.message));
-          }
-        });
-    }
-    return tryNext(0);
+    var S = window.GarminRunsShared;
+    return S.loadLegacyBundle().catch(function () {
+      return S.fetchJson(S.SNAPSHOT_URL);
+    });
   },
 
   getActivities: function (data, sportKey) {
@@ -120,6 +155,16 @@ window.GarminRunsShared = {
       return data.runs;
     }
     return [];
+  },
+
+  runningTotal: function (data) {
+    if (data && data.sports && data.sports.running) {
+      return data.sports.running.total != null
+        ? data.sports.running.total
+        : (data.sports.running.activities || []).length;
+    }
+    if (data && typeof data.total === "number") return data.total;
+    return window.GarminRunsShared.getActivities(data, "running").length;
   },
 
   metaLine: function (data) {
