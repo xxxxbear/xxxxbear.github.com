@@ -43,7 +43,7 @@
     a1.textContent = "跑步档案";
     var a2 = document.createElement("a");
     a2.href = "sports.html";
-    a2.textContent = "游泳·跑步·拳击";
+    a2.textContent = "游泳·跑步";
     a2.style.marginLeft = "1rem";
     more.appendChild(a1);
     more.appendChild(a2);
