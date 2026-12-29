@@ -1004,6 +1004,44 @@ body.horror-theme .horror-garmin-activity-head p {
   margin: 0 0 0.65rem;
 }
 
+body.horror-theme .horror-garmin-activity-compact .horror-garmin-activity-details {
+  border: none;
+  margin: 0;
+}
+
+body.horror-theme .horror-garmin-activity-compact summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  padding: 0.35rem 0;
+}
+
+body.horror-theme .horror-garmin-activity-compact summary::-webkit-details-marker {
+  display: none;
+}
+
+body.horror-theme .horror-garmin-compact-list .horror-garmin-month-title {
+  margin-top: 1rem;
+}
+
+body.horror-theme .horror-garmin-load-more {
+  margin: 1rem 0 0;
+}
+
+body.horror-theme .horror-garmin-hint {
+  font-size: 0.82rem;
+  color: rgba(190, 150, 150, 0.65);
+  margin: 0.35rem 0 0;
+}
+
+body.horror-theme .horror-garmin-trunc {
+  font-size: 0.78rem;
+  color: rgba(200, 160, 160, 0.6);
+}
+
 body.horror-theme .horror-garmin-fields-title {
   margin: 0.75rem 0 0.35rem;
   font-size: 0.82rem;
