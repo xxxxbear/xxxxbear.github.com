@@ -1,0 +1,261 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #e4d4d4;
+  background: #080406 radial-gradient(ellipse 90% 60% at 50% 0%, #2a1014, #050203);
+  padding: 0.75rem;
+}
+
+.top-bar {
+  max-width: 960px;
+  margin: 0 auto 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.top-bar a {
+  color: #c99090;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.top-bar a:hover {
+  color: #ffb4b4;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #ff7070;
+  font-weight: 600;
+  text-align: center;
+  flex: 1;
+}
+
+.btn-ghost {
+  border: 1px solid rgba(180, 80, 80, 0.45);
+  background: rgba(20, 8, 10, 0.8);
+  color: #e8b8b8;
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.layout {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.layout.game-active {
+  grid-template-columns: 1fr;
+}
+
+.layout.game-active .rules-panel {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rules-panel.collapsed {
+    display: none;
+  }
+}
+
+.rules-panel {
+  border: 1px solid rgba(120, 40, 40, 0.5);
+  background: rgba(12, 6, 8, 0.92);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  box-shadow: 0 0 24px rgba(80, 0, 0, 0.15);
+}
+
+.rules-panel h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: #ff9090;
+}
+
+.rules-meta {
+  margin: 0 0 0.5rem;
+  color: #9a7070;
+  font-size: 0.75rem;
+}
+
+.rules-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: #dcc8c8;
+}
+
+.rules-list li {
+  margin-bottom: 0.45rem;
+}
+
+.rules-list li.violated {
+  text-decoration: line-through;
+  color: #6a4545;
+}
+
+.rules-foot {
+  margin: 0.65rem 0 0;
+  font-size: 0.78rem;
+  color: #8a6060;
+  font-style: italic;
+}
+
+.stage {
+  border: 1px solid rgba(120, 40, 40, 0.45);
+  background: rgba(10, 5, 7, 0.95);
+  border-radius: 8px;
+  padding: 1rem 1.1rem 1.1rem;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: #a08080;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(80, 30, 30, 0.35);
+}
+
+.hud strong {
+  color: #ffb0b0;
+  font-weight: 600;
+}
+
+.log {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #ecdcdc;
+  white-space: pre-wrap;
+}
+
+.log .beat {
+  margin: 0 0 0.85rem;
+  animation: fadein 0.35s ease;
+}
+
+.log .warn {
+  color: #ff8080;
+}
+
+.log .dim {
+  color: #9a7878;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.choices .btn-choice {
+  text-align: left;
+  border: 1px solid rgba(140, 50, 50, 0.5);
+  background: rgba(30, 12, 16, 0.9);
+  color: #f0d8d8;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.choices .btn-choice:hover {
+  background: rgba(60, 20, 28, 0.95);
+  border-color: rgba(200, 80, 80, 0.65);
+}
+
+.choices .btn-choice:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 20;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay-card {
+  max-width: 420px;
+  width: 100%;
+  border: 1px solid rgba(160, 60, 60, 0.55);
+  background: #12080a;
+  border-radius: 10px;
+  padding: 1.25rem 1.35rem;
+  text-align: center;
+}
+
+.overlay-card h2 {
+  margin: 0 0 0.5rem;
+  color: #ff8080;
+  font-size: 1.15rem;
+}
+
+.overlay-card p {
+  margin: 0 0 1rem;
+  color: #d8bcbc;
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+.btn {
+  border: none;
+  background: linear-gradient(180deg, #a03030, #701818);
+  color: #fff;
+  padding: 0.55rem 1.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
