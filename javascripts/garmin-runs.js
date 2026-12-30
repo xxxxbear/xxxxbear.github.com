@@ -37,17 +37,6 @@
     });
     container.appendChild(list);
 
-    var more = el("p", "horror-garmin-more");
-    var a1 = document.createElement("a");
-    a1.href = "running.html";
-    a1.textContent = "跑步档案";
-    var a2 = document.createElement("a");
-    a2.href = "sports.html";
-    a2.textContent = "游泳·跑步";
-    a2.style.marginLeft = "1rem";
-    more.appendChild(a1);
-    more.appendChild(a2);
-    container.appendChild(more);
   }
 
   function boot() {
