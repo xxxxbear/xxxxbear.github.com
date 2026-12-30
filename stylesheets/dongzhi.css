@@ -433,21 +433,116 @@ body.horror-theme .horror-flank-r .horror-cobweb {
 }
 
 /* 点熊（胸口区域）进运动档案，无显眼按钮 */
-body.horror-theme a.horror-archive-bear {
+body.horror-theme a.horror-archive-bear,
+body.horror-theme button.horror-archive-bear {
   display: block;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
+  border: none;
+  padding: 0;
+  background: none;
+  font: inherit;
   border-radius: 50%;
   transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 body.horror-theme a.horror-archive-bear:hover,
-body.horror-theme a.horror-archive-bear:focus-visible {
+body.horror-theme a.horror-archive-bear:focus-visible,
+body.horror-theme button.horror-archive-bear:hover,
+body.horror-theme button.horror-archive-bear:focus-visible {
   filter: brightness(1.08);
   transform: scale(1.02);
   outline: 1px solid rgba(255, 120, 50, 0.25);
   outline-offset: 6px;
+}
+
+body.horror-theme .horror-cast-archive {
+  margin-top: 0.75rem;
+}
+
+body.horror-theme .horror-garmin-unlock {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+body.horror-theme .horror-garmin-unlock[hidden] {
+  display: none;
+}
+
+body.horror-theme .horror-garmin-unlock-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 1.25rem 1.35rem;
+  border-radius: 10px;
+  border: 1px solid rgba(140, 50, 50, 0.55);
+  background: #12080a;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+body.horror-theme .horror-garmin-unlock-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: #ff8080;
+}
+
+body.horror-theme .horror-garmin-unlock-hint {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: rgba(210, 170, 170, 0.8);
+  line-height: 1.5;
+}
+
+body.horror-theme .horror-garmin-unlock-msg {
+  min-height: 1.25rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: #ffb0b0;
+}
+
+body.horror-theme .horror-garmin-unlock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+body.horror-theme .horror-btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(120, 50, 50, 0.5);
+  color: #e8b8b8;
+}
+
+body.horror-theme .horror-garmin-archive-locked {
+  margin-top: 0.75rem;
+  padding: 1rem 1.1rem;
+  color: rgba(220, 175, 175, 0.9);
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+body.horror-theme .horror-garmin-archive-locked p {
+  margin: 0 0 0.85rem;
+}
+
+body.horror-theme .horror-garmin-archive-gate[hidden] {
+  display: none;
+}
+
+body.horror-theme .horror-garmin-unlock-toast {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(60, 20, 25, 0.8);
+  border: 1px solid rgba(160, 60, 60, 0.45);
+  color: #ffc8c8;
+  font-size: 0.88rem;
 }
 
 .horror-sconce {
@@ -865,9 +960,182 @@ body.horror-theme .horror-status .dongzhi-card-text strong {
 
 body.horror-theme .horror-garmin-runs {
   margin-top: 1rem;
-  padding: 1rem 1.15rem;
-  border: 1px solid rgba(120, 40, 40, 0.45);
-  background: linear-gradient(135deg, rgba(30, 8, 8, 0.55), rgba(10, 3, 3, 0.65));
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid rgba(140, 50, 50, 0.4);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(80, 20, 30, 0.35), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 0% 100%, rgba(40, 10, 15, 0.45), transparent 50%),
+    linear-gradient(155deg, rgba(28, 10, 12, 0.88), rgba(8, 4, 6, 0.92));
+  box-shadow:
+    0 0 0 1px rgba(255, 80, 80, 0.06) inset,
+    0 12px 40px rgba(0, 0, 0, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+body.horror-theme .horror-garmin-runs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 100, 100, 0.04) 50%,
+    transparent 60%
+  );
+  pointer-events: none;
+  animation: horror-garmin-shimmer 8s ease-in-out infinite;
+}
+
+@keyframes horror-garmin-shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(-8%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(8%);
+  }
+}
+
+body.horror-theme .horror-garmin-recent-hero {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(120, 45, 45, 0.35);
+}
+
+body.horror-theme .horror-garmin-recent-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}
+
+body.horror-theme .horror-garmin-recent-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffb8b8;
+  text-shadow: 0 0 24px rgba(255, 80, 80, 0.35);
+}
+
+body.horror-theme .horror-garmin-recent-total {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: #ffd0d0;
+  background: rgba(120, 30, 35, 0.45);
+  border: 1px solid rgba(180, 70, 70, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+body.horror-theme .horror-garmin-recent-sync {
+  margin: 0.45rem 0 0;
+  font-size: 0.74rem;
+  color: rgba(200, 150, 150, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+body.horror-theme .horror-garmin-recent-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 520px) {
+  body.horror-theme .horror-garmin-recent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body.horror-theme .horror-garmin-recent-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 0.85rem;
+  align-items: start;
+  margin: 0;
+  padding: 0.85rem 0.9rem 0.9rem;
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(32, 12, 16, 0.92), rgba(12, 6, 8, 0.88));
+  border: 1px solid rgba(120, 45, 45, 0.42);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+body.horror-theme .horror-garmin-recent-card:hover {
+  border-color: rgba(200, 80, 80, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(40, 8, 12, 0.4);
+}
+
+body.horror-theme .horror-garmin-recent-card.is-featured {
+  grid-column: 1 / -1;
+  grid-template-columns: auto 1fr;
+  padding: 1rem 1.05rem 1.05rem;
+  border-color: rgba(200, 70, 70, 0.55);
+  background:
+    radial-gradient(ellipse 90% 80% at 0% 0%, rgba(60, 15, 20, 0.5), transparent 55%),
+    linear-gradient(145deg, rgba(40, 14, 18, 0.95), rgba(14, 6, 8, 0.9));
+  box-shadow:
+    0 0 0 1px rgba(255, 100, 100, 0.08) inset,
+    0 8px 28px rgba(80, 15, 20, 0.35);
+}
+
+body.horror-theme .horror-garmin-recent-card.is-featured .horror-garmin-card-day {
+  font-size: 1.55rem;
+}
+
+body.horror-theme .horror-garmin-recent-card.is-featured .horror-garmin-card-stats {
+  margin-top: 0.15rem;
+}
+
+body.horror-theme .horror-garmin-recent-rank {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 180, 180, 0.75);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(120, 50, 50, 0.4);
+}
+
+body.horror-theme .horror-garmin-recent-card.is-featured .horror-garmin-recent-rank {
+  color: #ffc8c8;
+  border-color: rgba(220, 90, 90, 0.5);
+  background: rgba(80, 20, 25, 0.5);
+}
+
+body.horror-theme .horror-garmin-recent-body {
+  min-width: 0;
+  padding-right: 2.5rem;
+}
+
+body.horror-theme .horror-garmin-recent-loc {
+  margin: 0 0 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 140, 140, 0.65);
+}
+
+body.horror-theme .horror-garmin-recent-card .horror-garmin-card-title {
+  margin: 0 0 0.45rem;
+  line-height: 1.35;
 }
 
 body.horror-theme .horror-garmin-head {
@@ -1022,31 +1290,220 @@ body.horror-theme .horror-garmin-activity-head p {
   margin: 0 0 0.65rem;
 }
 
-body.horror-theme .horror-garmin-activity-compact .horror-garmin-activity-details {
+body.horror-theme .horror-garmin-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+body.horror-theme .horror-garmin-activity-card {
+  margin: 0;
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(32, 12, 16, 0.92), rgba(12, 6, 8, 0.88));
+  border: 1px solid rgba(120, 45, 45, 0.45);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.horror-theme .horror-garmin-activity-card:hover {
+  border-color: rgba(180, 70, 70, 0.55);
+  box-shadow: 0 6px 22px rgba(60, 10, 10, 0.35);
+}
+
+body.horror-theme .horror-garmin-activity-card .horror-garmin-activity-details {
   border: none;
   margin: 0;
 }
 
-body.horror-theme .horror-garmin-activity-compact summary {
+body.horror-theme .horror-garmin-activity-card summary {
   cursor: pointer;
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  align-items: baseline;
-  padding: 0.35rem 0;
+  padding: 0;
 }
 
-body.horror-theme .horror-garmin-activity-compact summary::-webkit-details-marker {
+body.horror-theme .horror-garmin-activity-card summary::-webkit-details-marker {
   display: none;
 }
 
-body.horror-theme .horror-garmin-compact-list .horror-garmin-month-title {
-  margin-top: 1rem;
+body.horror-theme .horror-garmin-card-summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.75rem 1rem;
+  align-items: start;
+  padding: 0.85rem 0.9rem;
+}
+
+body.horror-theme .horror-garmin-card-datebox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.1rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(140, 50, 50, 0.35);
+}
+
+body.horror-theme .horror-garmin-card-day {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffb0b0;
+  font-variant-numeric: tabular-nums;
+}
+
+body.horror-theme .horror-garmin-card-mon {
+  font-size: 0.72rem;
+  color: rgba(220, 160, 160, 0.8);
+  margin-top: 0.1rem;
+}
+
+body.horror-theme .horror-garmin-card-time {
+  font-size: 0.68rem;
+  color: rgba(180, 130, 130, 0.75);
+  margin-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.horror-theme .horror-garmin-card-main {
+  min-width: 0;
+}
+
+body.horror-theme .horror-garmin-card-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f2dcdc;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+body.horror-theme .horror-garmin-card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+}
+
+body.horror-theme .horror-garmin-stat-pill {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(90, 35, 35, 0.4);
+  min-width: 3.2rem;
+}
+
+body.horror-theme .horror-garmin-stat-k {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: rgba(200, 140, 140, 0.75);
+  text-transform: uppercase;
+}
+
+body.horror-theme .horror-garmin-stat-v {
+  font-size: 0.8rem;
+  color: #ffcccc;
+  font-variant-numeric: tabular-nums;
+}
+
+body.horror-theme .horror-garmin-card-chevron {
+  color: rgba(255, 130, 130, 0.55);
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+  transition: transform 0.2s ease;
+}
+
+body.horror-theme .horror-garmin-activity-card details[open] .horror-garmin-card-chevron {
+  transform: rotate(180deg);
+}
+
+body.horror-theme .horror-garmin-activity-card .horror-garmin-fields-panel {
+  padding: 0 0.9rem 0.9rem;
+  border-top: 1px solid rgba(80, 30, 30, 0.35);
+  margin-top: 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+body.horror-theme .horror-garmin-month-shard {
+  margin-bottom: 0.85rem;
+}
+
+body.horror-theme .horror-garmin-month-details {
+  border-radius: 10px;
+  border: 1px solid rgba(100, 35, 35, 0.4);
+  background: rgba(8, 4, 6, 0.55);
+  overflow: hidden;
+}
+
+body.horror-theme .horror-garmin-month-details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+body.horror-theme .horror-garmin-month-details summary::-webkit-details-marker {
+  display: none;
+}
+
+body.horror-theme .horror-garmin-month-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(90deg, rgba(50, 15, 18, 0.9), rgba(20, 8, 10, 0.5));
+}
+
+body.horror-theme .horror-garmin-month-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #1a080a;
+  background: linear-gradient(135deg, #ff9999, #cc4444);
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+body.horror-theme .horror-garmin-month-sumtext {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+body.horror-theme .horror-garmin-month-details .horror-garmin-month-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #ffaaaa;
+}
+
+body.horror-theme .horror-garmin-month-hint {
+  font-size: 0.82rem;
+  color: rgba(200, 150, 150, 0.7);
+}
+
+body.horror-theme .horror-garmin-month-chevron {
+  color: rgba(255, 140, 140, 0.6);
+  transition: transform 0.2s ease;
+}
+
+body.horror-theme .horror-garmin-month-details[open] .horror-garmin-month-chevron {
+  transform: rotate(180deg);
+}
+
+body.horror-theme .horror-garmin-month-body {
+  padding: 0 0.85rem 1rem;
 }
 
 body.horror-theme .horror-garmin-load-more {
   margin: 1rem 0 0;
+  grid-column: 1 / -1;
 }
 
 body.horror-theme .horror-garmin-hint {
