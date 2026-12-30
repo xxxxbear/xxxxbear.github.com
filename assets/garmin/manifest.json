@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:24:10Z",
+  "updatedAt": "2026-12-30T23:22:12Z",
   "source": "garmin-connect-personal-api",
   "apiBase": "https://personal.connectapi.garmin.cn",
   "syncMode": "incremental",
