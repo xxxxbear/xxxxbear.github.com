@@ -432,6 +432,24 @@ body.horror-theme .horror-flank-r .horror-cobweb {
   transform: scaleX(-1);
 }
 
+/* 点熊（胸口区域）进运动档案，无显眼按钮 */
+body.horror-theme a.horror-archive-bear {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+body.horror-theme a.horror-archive-bear:hover,
+body.horror-theme a.horror-archive-bear:focus-visible {
+  filter: brightness(1.08);
+  transform: scale(1.02);
+  outline: 1px solid rgba(255, 120, 50, 0.25);
+  outline-offset: 6px;
+}
+
 .horror-sconce {
   position: absolute;
   top: 18px;
