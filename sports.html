@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#120608">
-    <title>游泳 · 跑步 · 干你老师</title>
+    <title>运动档案 · 干你老师</title>
     <link rel="stylesheet" href="https://pages-themes.github.io/cayman-theme/latest/assets/css/style.css">
     <link rel="stylesheet" href="stylesheets/dongzhi.css">
   </head>
@@ -13,19 +13,26 @@
     <div class="horror-scanlines" aria-hidden="true"></div>
     <canvas id="dongzhi-snow" aria-hidden="true"></canvas>
     <section class="page-header">
-      <p class="dongzhi-badge horror-badge">TRI-SPORT LOG</p>
-      <h1 class="project-name horror-title" data-text="游泳 · 跑步">游泳 · 跑步</h1>
-      <h2 class="project-tagline horror-tagline">近 10 年 · 按年月日 · 佳明全字段</h2>
+      <p class="dongzhi-badge horror-badge">SPORT ARCHIVE</p>
+      <h1 class="project-name horror-title" data-text="运动档案">运动档案</h1>
+      <h2 class="project-tagline horror-tagline">游泳 · 跑步 · 佳明近 10 年</h2>
     </section>
 
     <section class="main-content">
       <a class="dongzhi-back horror-back" href="index.html">← 返回走廊</a>
+
+      <div class="dongzhi-card horror-garmin-runs" id="garmin-runs" aria-label="最近跑步" aria-busy="true">
+        <p class="horror-garmin-loading">正在读取跑道日志…</p>
+      </div>
+
       <p class="horror-garmin-note">
-        仅展示<strong>游泳、跑步</strong>两类。数据文件：
-        <code class="horror-inline-code">assets/garmin/</code> 下按年月分文件，展开某月时再加载。
-        <a href="running.html">跑步专档</a>
+        游泳与跑步按月分文件存放在
+        <code class="horror-inline-code">assets/garmin/</code>，展开某月时再加载。
+        数据由 GitHub Actions 同步 ·
+        <a href="garmin-refresh.html">手动触发云端刷新</a>（需 PAT，勿公开佳明密钥）
       </p>
 
+      <h3 class="horror-section-label">▸ 全部记录</h3>
       <div class="horror-garmin-archive" id="garmin-runs-archive" aria-busy="true">
         <p class="horror-garmin-loading">正在展开运动档案…</p>
       </div>
@@ -35,7 +42,9 @@
       window.GarminArchiveConfig = { sports: ["swimming", "running"] };
     </script>
     <script src="javascripts/dongzhi.js" defer></script>
-    <script src="javascripts/garmin-runs-shared.js?v=5" defer></script>
-    <script src="javascripts/garmin-archive-page.js?v=5" defer></script>
+    <script src="javascripts/garmin-field-labels.js?v=8" defer></script>
+    <script src="javascripts/garmin-runs-shared.js?v=8" defer></script>
+    <script src="javascripts/garmin-runs.js?v=8" defer></script>
+    <script src="javascripts/garmin-archive-page.js?v=8" defer></script>
   </body>
 </html>
