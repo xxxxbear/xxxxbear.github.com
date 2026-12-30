@@ -14,6 +14,7 @@
     if (panel.getAttribute("data-loaded") === "1") return;
     panel.setAttribute("data-loaded", "1");
 
+    panel.replaceChildren();
     var listFields = S.flattenFields(run.list, "list");
     var detailFields = run.detail ? S.flattenFields(run.detail, "detail") : [];
 
@@ -55,15 +56,60 @@
     }
   }
 
+  function formatCardDate(run) {
+    var d = run.date || "";
+    var day = run.day != null ? run.day : d.length >= 10 ? d.slice(8, 10) : "";
+    var mo = run.month != null ? run.month : d.length >= 7 ? d.slice(5, 7) : "";
+    if (day !== "" && mo !== "") {
+      return { day: String(day), mon: parseInt(mo, 10) + " 月" };
+    }
+    return { day: "—", mon: d.slice(0, 7) || "" };
+  }
+
+  function statPill(label, value) {
+    if (value == null || value === "") return null;
+    var pill = el("span", "horror-garmin-stat-pill");
+    pill.appendChild(el("span", "horror-garmin-stat-k", label));
+    pill.appendChild(el("span", "horror-garmin-stat-v", String(value)));
+    return pill;
+  }
+
   function renderActivityCompact(run) {
-    var block = el("article", "horror-garmin-activity horror-garmin-activity-compact");
+    var block = el("article", "horror-garmin-activity-card");
     var det = document.createElement("details");
     det.className = "horror-garmin-activity-details";
+
     var sum = document.createElement("summary");
-    sum.appendChild(el("span", "horror-garmin-name", run.name || "运动"));
-    sum.appendChild(el("span", "horror-garmin-meta", S.formatRunLine(run)));
+    var inner = el("div", "horror-garmin-card-summary");
+
+    var when = formatCardDate(run);
+    var dateBox = el("div", "horror-garmin-card-datebox");
+    dateBox.appendChild(el("span", "horror-garmin-card-day", when.day));
+    dateBox.appendChild(el("span", "horror-garmin-card-mon", when.mon));
+    if (run.timeLocal) {
+      dateBox.appendChild(el("span", "horror-garmin-card-time", run.timeLocal));
+    }
+    inner.appendChild(dateBox);
+
+    var main = el("div", "horror-garmin-card-main");
+    main.appendChild(el("h4", "horror-garmin-card-title", run.name || "运动"));
+    var stats = el("div", "horror-garmin-card-stats");
+    [
+      statPill("距离", run.distanceKm != null ? run.distanceKm + " km" : null),
+      statPill("配速", run.pace),
+      statPill("时长", run.durationMin != null ? run.durationMin + " min" : null),
+      statPill("心率", run.avgHr != null ? run.avgHr + " bpm" : null),
+    ].forEach(function (p) {
+      if (p) stats.appendChild(p);
+    });
+    main.appendChild(stats);
+    inner.appendChild(main);
+    inner.appendChild(el("span", "horror-garmin-card-chevron", "▾"));
+    sum.appendChild(inner);
     det.appendChild(sum);
+
     var panel = el("div", "horror-garmin-fields-panel");
+    panel.__garminRun = run;
     det.appendChild(panel);
     det.addEventListener("toggle", function () {
       if (det.open) mountFieldTables(panel, run);
@@ -118,7 +164,7 @@
       return;
     }
 
-    var listHost = el("div", "horror-garmin-compact-list");
+    var listHost = el("div", "horror-garmin-card-grid");
     wrap.appendChild(listHost);
     renderActivitiesPaged(listHost, activities, wrap);
     container.appendChild(wrap);
@@ -145,8 +191,14 @@
       var det = document.createElement("details");
       det.className = "horror-garmin-month-details";
       var sum = document.createElement("summary");
-      sum.appendChild(el("span", "horror-garmin-month-title", S.periodTitle(period)));
-      sum.appendChild(el("span", "horror-garmin-meta", "点击加载本月数据"));
+      var sumInner = el("div", "horror-garmin-month-summary");
+      sumInner.appendChild(el("span", "horror-garmin-month-badge", period));
+      var sumText = el("div", "horror-garmin-month-sumtext");
+      sumText.appendChild(el("span", "horror-garmin-month-title", S.periodTitle(period)));
+      sumText.appendChild(el("span", "horror-garmin-month-hint", "点击展开本月"));
+      sumInner.appendChild(sumText);
+      sumInner.appendChild(el("span", "horror-garmin-month-chevron", "▾"));
+      sum.appendChild(sumInner);
       det.appendChild(sum);
 
       var body = el("div", "horror-garmin-month-body");
@@ -166,8 +218,9 @@
               body.appendChild(el("p", "horror-garmin-empty", "本月无记录。"));
               return;
             }
-            sum.querySelector(".horror-garmin-meta").textContent = activities.length + " 条";
-            var listHost = el("div", "horror-garmin-compact-list");
+            var hint = sum.querySelector(".horror-garmin-month-hint");
+            if (hint) hint.textContent = activities.length + " 条记录";
+            var listHost = el("div", "horror-garmin-card-grid");
             body.appendChild(listHost);
             renderActivitiesPaged(listHost, activities, body);
           })
@@ -229,7 +282,7 @@
       el(
         "p",
         "horror-garmin-hint",
-        "数据按运动类型 + 年月分文件存储：先展开某个月才下载该月 JSON，减轻卡顿；单条摘要点开后再加载字段表。"
+        "按月懒加载 JSON；点开卡片可展开佳明列表/详情字段。"
       )
     );
     container.appendChild(meta);
@@ -254,13 +307,19 @@
     container.appendChild(el("p", "horror-garmin-empty is-error", message));
   }
 
+  var archiveBooted = false;
+
   function boot() {
     var container = document.getElementById("garmin-runs-archive");
     if (!container) return;
+    if (archiveBooted) return;
+    archiveBooted = true;
     if (!S) {
       showError(container, "未加载 garmin-runs-shared.js");
       return;
     }
+    container.setAttribute("aria-busy", "true");
+    container.appendChild(el("p", "horror-garmin-loading", "正在展开运动档案…"));
 
     S.loadManifest()
       .then(function (manifest) {
@@ -289,9 +348,18 @@
       });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
+  function tryStart() {
+    if (window.GarminArchiveUnlock && !window.GarminArchiveUnlock.isUnlocked()) {
+      return;
+    }
     boot();
+  }
+
+  window.GarminArchivePage = { boot: boot, tryStart: tryStart };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", tryStart);
+  } else {
+    tryStart();
   }
 })();
