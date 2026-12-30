@@ -33,7 +33,9 @@
       var slice = fields.slice(0, cap);
       slice.forEach(function (row) {
         var tr = document.createElement("tr");
-        tr.appendChild(el("th", null, row.key));
+        var th = el("th", null, S.fieldLabel(row.key));
+        th.title = row.key;
+        tr.appendChild(th);
         tr.appendChild(el("td", null, row.value));
         tbody.appendChild(tr);
       });
