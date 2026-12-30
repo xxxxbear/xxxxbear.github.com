@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04号走廊值班手册 · 规则怪谈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-bar">
+    <a href="../../moyu.html">← 禁忌休息室</a>
+    <h1>04号走廊 · 值班手册</h1>
+    <button type="button" class="btn-ghost" id="btn-rules" aria-expanded="true">守则</button>
+  </header>
+
+  <div class="layout">
+    <aside class="rules-panel" id="rules-panel" aria-label="员工守则">
+      <h2>《临时保安守则》</h2>
+      <p class="rules-meta">张贴时间：未知 · 不得私下涂改</p>
+      <ol class="rules-list" id="rules-list"></ol>
+      <p class="rules-foot">你对自己说：看完不代表安全，遵守才勉强算。</p>
+    </aside>
+
+    <main class="stage">
+      <div class="hud">
+        <span>夜班 <strong id="hud-night">0/5</strong></span>
+        <span>判定 <strong id="hud-q">0/5</strong></span>
+        <span>失误 <strong id="hud-wrong">0</strong>/2</span>
+      </div>
+      <article class="log" id="log" aria-live="polite"></article>
+      <div class="choices" id="choices"></div>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-card">
+      <h2 id="overlay-title"></h2>
+      <p id="overlay-text"></p>
+      <button type="button" class="btn" id="overlay-btn">继续</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
