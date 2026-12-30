@@ -16,7 +16,43 @@
       <p class="dongzhi-badge horror-badge">SPORT ARCHIVE</p>
       <h1 class="project-name horror-title" data-text="运动档案">运动档案</h1>
       <h2 class="project-tagline horror-tagline">游泳 · 跑步 · 佳明近 10 年</h2>
+      <p class="dongzhi-verse horror-verse">摘要在册。</p>
+      <div class="dongzhi-cast horror-cast horror-cast-archive">
+        <figure class="dz-char dz-char-bear">
+          <button type="button" class="horror-archive-bear" id="garmin-bear-unlock" aria-label="找熊对暗号" title="懂？">
+            <div class="dz-actor">
+              <span class="bear-ear bear-ear-l"></span>
+              <span class="bear-ear bear-ear-r"></span>
+              <div class="bear-face">
+                <span class="bear-eye"></span>
+                <span class="bear-eye"></span>
+                <span class="bear-snout">
+                  <span class="bear-nose"></span>
+                </span>
+              </div>
+              <div class="bear-scarf"></div>
+              <span class="bear-paw bear-paw-l"></span>
+              <span class="bear-paw bear-paw-r"></span>
+            </div>
+          </button>
+          <figcaption class="horror-bear-caption">xx</figcaption>
+        </figure>
+      </div>
     </section>
+
+    <div class="horror-garmin-unlock" id="garmin-unlock-modal" hidden>
+      <div class="horror-garmin-unlock-card" role="dialog" aria-labelledby="garmin-unlock-title">
+        <h2 id="garmin-unlock-title">熊熊理工审查</h2>
+        <p class="horror-garmin-unlock-hint">口令不对就当你来摸鱼的。熊盯着你。</p>
+        <label class="horror-form-label" for="garmin-unlock-input">暗号</label>
+        <input class="horror-form-input" id="garmin-unlock-input" type="text" autocomplete="off" spellcheck="false" />
+        <p class="horror-garmin-unlock-msg" id="garmin-unlock-msg" role="status"></p>
+        <div class="horror-garmin-unlock-actions">
+          <button type="button" class="btn horror-btn" id="garmin-unlock-submit">交卷</button>
+          <button type="button" class="btn horror-btn horror-btn-ghost" id="garmin-unlock-cancel">溜了</button>
+        </div>
+      </div>
+    </div>
 
     <section class="main-content">
       <a class="dongzhi-back horror-back" href="index.html">← 返回走廊</a>
@@ -32,9 +68,9 @@
         <a href="garmin-refresh.html">手动触发云端刷新</a>（需 PAT，勿公开佳明密钥）
       </p>
 
-      <h3 class="horror-section-label">▸ 全部记录</h3>
-      <div class="horror-garmin-archive" id="garmin-runs-archive" aria-busy="true">
-        <p class="horror-garmin-loading">正在展开运动档案…</p>
+      <div id="garmin-archive-section" hidden>
+        <h3 class="horror-section-label">▸ 全部记录</h3>
+        <div class="horror-garmin-archive" id="garmin-runs-archive" aria-busy="true"></div>
       </div>
     </section>
 
@@ -42,9 +78,10 @@
       window.GarminArchiveConfig = { sports: ["swimming", "running"] };
     </script>
     <script src="javascripts/dongzhi.js" defer></script>
-    <script src="javascripts/garmin-field-labels.js?v=8" defer></script>
-    <script src="javascripts/garmin-runs-shared.js?v=8" defer></script>
-    <script src="javascripts/garmin-runs.js?v=8" defer></script>
-    <script src="javascripts/garmin-archive-page.js?v=8" defer></script>
+    <script src="javascripts/garmin-field-labels.js?v=11" defer></script>
+    <script src="javascripts/garmin-runs-shared.js?v=11" defer></script>
+    <script src="javascripts/garmin-runs.js?v=15" defer></script>
+    <script src="javascripts/garmin-archive-unlock.js?v=13" defer></script>
+    <script src="javascripts/garmin-archive-page.js?v=11" defer></script>
   </body>
 </html>
