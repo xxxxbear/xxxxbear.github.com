@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-30T23:22:12Z",
+  "updatedAt": "2026-12-31T05:26:30Z",
   "source": "garmin-connect-personal-api",
   "apiBase": "https://personal.connectapi.garmin.cn",
   "activityFilter": "running",
   "manifest": "/assets/garmin/manifest.json",
-  "rangeStart": "2017-01-01",
-  "rangeEnd": "2026-12-30",
+  "rangeStart": "2017-01-02",
+  "rangeEnd": "2026-12-31",
   "total": 250,
   "runs": [
     {
