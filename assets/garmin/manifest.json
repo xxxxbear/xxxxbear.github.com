@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31T19:37:08Z",
+  "updatedAt": "2027-01-01T05:47:27Z",
   "source": "garmin-connect-personal-api",
   "apiBase": "https://personal.connectapi.garmin.cn",
   "syncMode": "incremental",
   "storage": "monthly-shards",
-  "rangeStart": "2017-01-02",
-  "rangeEnd": "2026-12-31",
+  "rangeStart": "2017-01-03",
+  "rangeEnd": "2027-01-01",
   "rangeDays": 3650,
   "sportKeys": [
     "running",
