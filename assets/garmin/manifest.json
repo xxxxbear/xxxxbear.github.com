@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T05:47:27Z",
+  "updatedAt": "2027-01-01T19:33:27Z",
   "source": "garmin-connect-personal-api",
   "apiBase": "https://personal.connectapi.garmin.cn",
   "syncMode": "incremental",
@@ -14,6 +14,7 @@
   ],
   "months": {
     "running": [
+      "2027-01",
       "2026-12",
       "2026-11",
       "2026-10",
@@ -81,7 +82,7 @@
     "boxing": []
   },
   "totals": {
-    "running": 250,
+    "running": 251,
     "swimming": 333,
     "boxing": 0
   }
