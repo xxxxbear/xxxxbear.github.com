@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T19:33:27Z",
+  "updatedAt": "2027-01-02T05:13:56Z",
   "source": "garmin-connect-personal-api",
   "apiBase": "https://personal.connectapi.garmin.cn",
   "activityFilter": "running",
   "manifest": "/assets/garmin/manifest.json",
-  "rangeStart": "2017-01-03",
-  "rangeEnd": "2027-01-01",
+  "rangeStart": "2017-01-04",
+  "rangeEnd": "2027-01-02",
   "total": 251,
   "runs": [
     {
@@ -182,12 +182,12 @@
         "endTimeGMT": "2027-01-01 10:03:51",
         "qualifyingDive": false,
         "activityUUID": "f6fdb87a-5bbf-4dbc-9c82-0af53b2e6931",
-        "elevationCorrected": false,
-        "autoCalcCalories": false,
-        "favorite": false,
+        "parent": false,
         "decoDive": false,
         "pr": false,
-        "parent": false,
+        "favorite": false,
+        "elevationCorrected": false,
+        "autoCalcCalories": false,
         "manualActivity": false
       },
       "detail": {
@@ -584,12 +584,12 @@
         "endTimeGMT": "2026-12-27 10:26:45",
         "qualifyingDive": false,
         "activityUUID": "164c525e-80cf-4538-a754-f22b02b6a787",
-        "elevationCorrected": false,
-        "autoCalcCalories": false,
-        "favorite": false,
+        "parent": false,
         "decoDive": false,
         "pr": false,
-        "parent": false,
+        "favorite": false,
+        "elevationCorrected": false,
+        "autoCalcCalories": false,
         "manualActivity": false
       },
       "detail": {
@@ -1004,12 +1004,12 @@
         "endTimeGMT": "2026-12-26 10:19:56",
         "qualifyingDive": false,
         "activityUUID": "29d2b153-cfce-476e-89bd-5823364494be",
-        "elevationCorrected": false,
-        "autoCalcCalories": false,
-        "favorite": false,
+        "parent": false,
         "decoDive": false,
         "pr": false,
-        "parent": false,
+        "favorite": false,
+        "elevationCorrected": false,
+        "autoCalcCalories": false,
         "manualActivity": false
       },
       "detail": {
@@ -1437,12 +1437,12 @@
         "endTimeGMT": "2026-12-25 00:35:56",
         "qualifyingDive": false,
         "activityUUID": "f21d3e14-0a07-4ff5-a52b-a8b9f99febeb",
-        "elevationCorrected": false,
-        "autoCalcCalories": false,
-        "favorite": false,
+        "parent": false,
         "decoDive": false,
         "pr": false,
-        "parent": false,
+        "favorite": false,
+        "elevationCorrected": false,
+        "autoCalcCalories": false,
         "manualActivity": false
       },
       "detail": {
